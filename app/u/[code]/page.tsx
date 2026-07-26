@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { prisma } from '@/lib/prisma'
 import { verifyStudentSession } from '@/lib/auth'
+import { parsePublishedSnapshot } from '@/lib/exhibition'
 import ImageGallery from './ImageGallery'
 import FavoriteButton from '@/app/loc/[code]/FavoriteButton'
 
@@ -22,17 +23,6 @@ const EXHIBITION_QUESTIONS = [
   '你认为自己最大的成就是什么？',
   '你认为程度最浅的痛苦是什么？',
 ]
-
-function normalizeAnswers(value: unknown): Record<string, string> {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) return {}
-
-  return Object.fromEntries(
-    Object.entries(value).filter(
-      (entry): entry is [string, string] =>
-        typeof entry[1] === 'string' && entry[1].trim().length > 0
-    )
-  )
-}
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { code } = await params
@@ -79,7 +69,9 @@ export default async function ProfilePage({ params }: PageProps) {
     )
   }
 
-  if (!person.published && !person.exhibitionCompleted) {
+  const exhibition = parsePublishedSnapshot(person.exhibitionPublishedData)
+
+  if (!person.published && !exhibition) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-zinc-50 px-6">
         <div className="text-center max-w-xs">
@@ -96,7 +88,7 @@ export default async function ProfilePage({ params }: PageProps) {
   }
 
   const displayImages = person.images.filter((img) => !img.hidden);
-  const answers = normalizeAnswers(person.exhibitionAnswers)
+  const answers = exhibition?.answers ?? {}
   const answeredQuestions = EXHIBITION_QUESTIONS.map((question, index) => ({
     question,
     answer: answers[String(index)] || '',
@@ -118,13 +110,13 @@ export default async function ProfilePage({ params }: PageProps) {
   }
 
   const showFavoriteButton =
-    session && person && !person.hidden && (person.published || person.exhibitionCompleted) &&
+    session && person && !person.hidden && (person.published || !!exhibition) &&
     session.personId !== person.id;
 
   return (
-    <div className="min-h-[100svh] bg-white sm:flex sm:items-center sm:justify-center sm:bg-zinc-200 sm:p-6">
+    <div className="exhibition-scope min-h-[100svh] bg-white sm:flex sm:items-center sm:justify-center sm:bg-zinc-200 sm:p-6">
       <div className="min-h-[100svh] w-full bg-white sm:aspect-[430/932] sm:h-[min(calc(100svh-3rem),932px)] sm:min-h-0 sm:w-auto sm:max-w-[calc(100vw-3rem)] sm:overflow-hidden sm:border sm:border-zinc-400">
-    <main className="phone-profile-scroll min-h-[100svh] overflow-x-hidden bg-white text-black selection:bg-[#ff4f12] selection:text-white sm:h-full sm:min-h-0 sm:overflow-y-auto sm:overscroll-contain">
+    <main className="phone-profile-scroll min-h-[100svh] overflow-x-hidden bg-white text-black selection:bg-[#ff5311] selection:text-white sm:h-full sm:min-h-0 sm:overflow-y-auto sm:overscroll-contain">
       <header className="mx-auto flex w-full items-center justify-between px-5 py-6">
         <Link href="/" className="font-platform text-xl font-bold tracking-[0.04em]">
           MSA · EXHIBITION
@@ -154,7 +146,7 @@ export default async function ProfilePage({ params }: PageProps) {
 
       <section className="mx-auto flex min-h-[calc(100svh-6rem)] w-full flex-col gap-10 px-5 pb-20 pt-8">
         <div className="relative z-10">
-          <p className="font-platform text-sm font-bold uppercase tracking-[0.22em] text-[#ff4f12]">
+          <p className="font-platform text-sm font-bold uppercase tracking-[0.22em] text-[#ff5311]">
             Your First Exhibition in MSA
           </p>
           <h1 className="font-platform mt-5 break-words text-[clamp(4rem,20vw,5.5rem)] font-bold leading-[0.78] tracking-[0.015em]">
@@ -181,7 +173,7 @@ export default async function ProfilePage({ params }: PageProps) {
         </div>
 
         <div className="relative mx-auto w-full max-w-[22rem] px-6 py-10">
-          <div className="absolute inset-x-10 inset-y-4 rotate-6 rounded-[3.5rem] bg-[#ff4f12]" aria-hidden="true" />
+          <div className="absolute inset-x-10 inset-y-4 rotate-6 rounded-[3.5rem] bg-[#ff5311]" aria-hidden="true" />
           <div className="relative aspect-[4/5] -rotate-3 overflow-hidden rounded-[3.5rem] border-[8px] border-zinc-100 bg-zinc-50 shadow-[0_30px_80px_rgba(0,0,0,0.12)]">
             {person.avatarUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -198,16 +190,17 @@ export default async function ProfilePage({ params }: PageProps) {
         </div>
       </section>
 
+      {exhibition && (
       <section className="bg-black px-5 py-24 text-white">
         <div className="mx-auto grid w-full gap-20">
           <div>
-            <p className="font-platform text-sm font-bold uppercase tracking-[0.2em] text-[#ff4f12]">Who am I?</p>
+            <p className="font-platform text-sm font-bold uppercase tracking-[0.2em] text-[#ff5311]">Who am I?</p>
             <h2 className="font-platform mt-4 break-words text-[clamp(3.5rem,17vw,4.75rem)] font-bold leading-[0.84] tracking-[0.015em]">
               {person.username}.adj
             </h2>
             <p className="font-qihei mt-5 text-sm font-medium text-zinc-400">用几个词，拼出现在的我。</p>
             <div className="mt-10 flex flex-wrap gap-3">
-              {(person.selfWords.length > 0 ? person.selfWords : ['仍在认识自己']).map((word) => (
+              {exhibition.selfWords.map((word) => (
                 <span key={word} className="font-qihei rounded-full bg-white px-6 py-3 text-base font-extrabold text-black">
                   {word}
                 </span>
@@ -216,13 +209,13 @@ export default async function ProfilePage({ params }: PageProps) {
           </div>
 
           <div>
-            <p className="font-platform text-sm font-bold uppercase tracking-[0.2em] text-[#ff4f12]">Habitat.adj</p>
+            <p className="font-platform text-sm font-bold uppercase tracking-[0.2em] text-[#ff5311]">Habitat.adj</p>
             <h2 className="font-platform mt-4 text-[clamp(3rem,15vw,4.25rem)] font-bold leading-[0.86] tracking-[0.015em]">
               My habitat,<br />my language.
             </h2>
             <p className="font-qihei mt-5 text-sm font-medium text-zinc-400">我生活的地方，也是我的一部分。</p>
             <div className="mt-10 flex flex-wrap gap-3">
-              {(person.habitatWords.length > 0 ? person.habitatWords : ['等待描述']).map((word) => (
+              {exhibition.habitatWords.map((word) => (
                 <span key={word} className="font-qihei rounded-full border-2 border-zinc-700 px-6 py-3 text-base font-semibold text-white">
                   {word}
                 </span>
@@ -231,12 +224,13 @@ export default async function ProfilePage({ params }: PageProps) {
           </div>
         </div>
       </section>
+      )}
 
       {answeredQuestions.length > 0 && (
         <section className="px-5 py-24">
           <div className="mx-auto w-full">
             <div>
-              <p className="font-platform text-sm font-bold uppercase tracking-[0.2em] text-[#ff4f12]">Some Questions</p>
+              <p className="font-platform text-sm font-bold uppercase tracking-[0.2em] text-[#ff5311]">Some Questions</p>
               <h2 className="font-platform mt-4 text-[clamp(3.75rem,18vw,5rem)] font-bold leading-[0.8] tracking-[0.015em]">
                 A little more<br />about me.
               </h2>
@@ -259,7 +253,7 @@ export default async function ProfilePage({ params }: PageProps) {
       {displayImages.length > 0 && (
         <section className="bg-zinc-100 px-5 py-24">
           <div className="mx-auto w-full">
-            <p className="font-platform text-sm font-bold uppercase tracking-[0.2em] text-[#ff4f12]">My Gallery</p>
+            <p className="font-platform text-sm font-bold uppercase tracking-[0.2em] text-[#ff5311]">My Gallery</p>
             <h2 className="font-platform mb-12 mt-4 text-[clamp(3.5rem,17vw,4.75rem)] font-bold leading-[0.84] tracking-[0.015em]">Things I see.</h2>
             <ImageGallery images={displayImages.map((img) => ({ id: img.id, url: img.url }))} />
           </div>
@@ -268,7 +262,7 @@ export default async function ProfilePage({ params }: PageProps) {
 
       <footer className="flex flex-col items-start justify-between gap-5 border-t border-zinc-200 px-5 py-8">
         <p className="font-platform text-lg font-bold tracking-[0.04em]">{displayName} · MSA 2026</p>
-        <Link href="/me" className="font-qihei rounded-full bg-[#ff4f12] px-6 py-3 text-sm font-semibold text-white">设计我的展览</Link>
+        <Link href="/me/exhibition" className="font-qihei rounded-full bg-[#ff5311] px-6 py-3 text-sm font-semibold text-white">设计我的展览</Link>
       </footer>
     </main>
       </div>

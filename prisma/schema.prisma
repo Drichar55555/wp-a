@@ -23,7 +23,10 @@ model Person {
   habitatWords String[]      @default([])
   selfWords    String[]      @default([])
   exhibitionAnswers Json?
+  exhibitionStep Int         @default(0)
   exhibitionCompleted Boolean @default(false)
+  exhibitionPublishedData Json?
+  exhibitionPublishedAt DateTime?
   published    Boolean       @default(false)
   hidden       Boolean       @default(false)
   images       Image[]

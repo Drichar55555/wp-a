@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   AnimatePresence,
   LayoutGroup,
@@ -21,7 +22,9 @@ interface ExhibitionPerson {
   habitatWords: string[];
   selfWords: string[];
   exhibitionAnswers: Record<string, string>;
+  exhibitionStep: number;
   exhibitionCompleted: boolean;
+  exhibitionPublishedAt: string | null;
 }
 
 interface ExhibitionDesignerProps {
@@ -113,16 +116,30 @@ function ArrowIcon({ className = "h-6 w-6" }: { className?: string }) {
   );
 }
 
-function Brand({ children }: { children: React.ReactNode }) {
+function Brand({
+  children,
+  sharedLayoutId,
+}: {
+  children: React.ReactNode;
+  sharedLayoutId?: string;
+}) {
+  const reduceMotion = useReducedMotion();
+
   return (
     <motion.div
-      layoutId="section-brand"
-      transition={spring}
+      initial={sharedLayoutId ? false : reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={sharedLayoutId ? { opacity: 0 } : reduceMotion ? { opacity: 0 } : { opacity: 0, y: -16 }}
+      transition={reduceMotion ? { duration: 0.12 } : spring}
       className="font-platform pointer-events-none fixed right-5 top-5 z-30 text-right sm:right-10 sm:top-8"
     >
-      <p className="text-[clamp(1.35rem,3vw,2.3rem)] font-black tracking-[0.01em] text-zinc-200">
+      <motion.p
+        layoutId={sharedLayoutId}
+        transition={reduceMotion ? { duration: 0.12 } : spring}
+        className="text-[clamp(1.35rem,3vw,2.3rem)] font-black tracking-[0.01em] text-zinc-200"
+      >
         {children}
-      </p>
+      </motion.p>
     </motion.div>
   );
 }
@@ -140,7 +157,7 @@ function ContinueButton({
 }) {
   return (
     <motion.button
-      layoutId="continue-button"
+      layoutId={wide ? `continue-button-text-${label}` : "continue-button-icon"}
       type="button"
       onClick={onClick}
       disabled={disabled}
@@ -149,7 +166,7 @@ function ContinueButton({
       transition={spring}
       className={`${
         wide ? "h-14 min-w-44 rounded-full px-8 text-base" : "h-12 w-12 rounded-full"
-      } font-qihei flex items-center justify-center bg-[#ff4f12] font-semibold text-white shadow-[0_10px_30px_rgba(255,79,18,0.2)] outline-none transition-colors focus-visible:ring-4 focus-visible:ring-orange-200 disabled:cursor-not-allowed disabled:bg-zinc-100 disabled:text-zinc-300 disabled:shadow-none`}
+      } font-qihei flex items-center justify-center bg-[#ff5311] font-semibold text-white shadow-[0_10px_30px_rgba(255,83,17,0.2)] outline-none transition-colors focus-visible:ring-4 focus-visible:ring-[#ff5311] disabled:cursor-not-allowed disabled:bg-zinc-100 disabled:text-zinc-300 disabled:shadow-none`}
       aria-label={label}
     >
       {wide ? label : <ArrowIcon />}
@@ -180,13 +197,17 @@ function IntroScene({
   sceneKey,
   title,
   subtitle,
-  brand,
+  sharedTitleWord,
   onNext,
 }: {
   sceneKey: string;
   title: string;
   subtitle: string;
-  brand?: string;
+  sharedTitleWord?: {
+    prefix: string;
+    word: string;
+    layoutId: string;
+  };
   onNext: () => void;
 }) {
   return (
@@ -197,14 +218,20 @@ function IntroScene({
         className="absolute inset-0 z-10 cursor-pointer outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-black"
         aria-label={`继续：${title}`}
       />
-      {brand && <Brand>{brand}</Brand>}
       <div className="pointer-events-none relative z-20 mx-auto flex min-h-[calc(100svh-10rem)] max-w-6xl flex-col items-end justify-center text-right">
         <motion.h1
           layoutId="hero-title"
           transition={spring}
           className="font-platform max-w-5xl text-[clamp(3.8rem,10vw,9rem)] font-black leading-[0.86] tracking-[0.015em] text-black"
         >
-          {title}
+          {sharedTitleWord ? (
+            <>
+              {sharedTitleWord.prefix}
+              <motion.span layoutId={sharedTitleWord.layoutId} transition={spring}>
+                {sharedTitleWord.word}
+              </motion.span>
+            </>
+          ) : title}
         </motion.h1>
         <motion.p
           layoutId="hero-subtitle"
@@ -295,7 +322,6 @@ function WordPicker({
 
   return (
     <SceneShell sceneKey={`${brand}-picker`}>
-      <Brand>{brand}</Brand>
       <div className="mx-auto flex min-h-[calc(100svh-10rem)] max-w-7xl flex-col pb-24 sm:pb-0">
         <header className="grid min-w-0 gap-8 pt-1 sm:grid-cols-[minmax(0,1fr)_minmax(18rem,0.9fr)] sm:items-start">
           <div className="min-w-0 max-w-xl">
@@ -318,7 +344,7 @@ function WordPicker({
                     onChange={(event) => setCustom(event.target.value)}
                     placeholder="输入你的词"
                     aria-label="新词条"
-                    className="font-qihei h-12 w-44 rounded-full border-2 border-black px-5 text-base font-medium outline-none focus:ring-4 focus:ring-orange-100"
+                    className="font-qihei h-12 w-44 rounded-full border-2 border-black px-5 text-base font-medium outline-none focus:ring-4 focus:ring-[#ff5311]"
                   />
                   <button
                     type="submit"
@@ -343,7 +369,7 @@ function WordPicker({
                 <button
                   type="button"
                   onClick={() => setShowCustom(true)}
-                  className="font-qihei h-12 rounded-full bg-[#ff4f12] px-7 text-base font-extrabold text-white outline-none transition-transform hover:-translate-y-0.5 focus-visible:ring-4 focus-visible:ring-orange-200 active:scale-95"
+                  className="font-qihei h-12 rounded-full bg-[#ff5311] px-7 text-base font-extrabold text-white outline-none transition-transform hover:-translate-y-0.5 focus-visible:ring-4 focus-visible:ring-[#ff5311] active:scale-95"
                 >
                   创建词条
                 </button>
@@ -453,7 +479,7 @@ function WordPicker({
                         whileHover={{ y: -3, scale: 1.04 }}
                         whileTap={{ scale: 0.95 }}
                         transition={spring}
-                        className={`font-qihei pointer-events-auto h-14 shrink-0 truncate rounded-full px-5 text-base font-extrabold text-zinc-600 outline-none focus-visible:ring-4 focus-visible:ring-orange-200 disabled:cursor-not-allowed disabled:opacity-40 sm:px-8 sm:text-lg ${widthClass} ${
+                        className={`font-qihei pointer-events-auto h-14 shrink-0 truncate rounded-full px-5 text-base font-extrabold text-zinc-600 outline-none focus-visible:ring-4 focus-visible:ring-[#ff5311] disabled:cursor-not-allowed disabled:opacity-40 sm:px-8 sm:text-lg ${widthClass} ${
                           wordIndex % 3 === 1 ? "bg-zinc-100" : "bg-zinc-200"
                         }`}
                       >
@@ -485,7 +511,6 @@ function ResultScene({
 }) {
   return (
     <SceneShell sceneKey={`${brand}-result`}>
-      <Brand>{brand}</Brand>
       <div className="mx-auto flex min-h-[calc(100svh-10rem)] max-w-6xl flex-col items-end justify-center text-right">
         <motion.div layoutId={`word-${words[0]}`} transition={spring} className="max-w-full">
           <h1 className="break-words text-[clamp(4rem,12vw,10rem)] font-black leading-[0.84] tracking-normal text-black">
@@ -524,7 +549,6 @@ function QuestionnaireScene({
 }) {
   return (
     <SceneShell sceneKey={`question-${index}`}>
-      <Brand>Some Questions</Brand>
       <div className="mx-auto flex min-h-[calc(100svh-10rem)] max-w-5xl flex-col items-center justify-center">
         <motion.div
           layoutId="question-card"
@@ -547,7 +571,7 @@ function QuestionnaireScene({
             maxLength={300}
             onChange={(event) => onChange(event.target.value)}
             placeholder="写下你的答案，也可以先跳过"
-            className="font-qihei min-h-48 w-full resize-none rounded-[2rem] border-0 bg-zinc-100 p-6 text-sm font-medium leading-relaxed text-black outline-none placeholder:text-zinc-300 focus:ring-4 focus:ring-orange-100 sm:min-h-56 sm:text-base"
+            className="font-qihei min-h-48 w-full resize-none rounded-[2rem] border-0 bg-zinc-100 p-6 text-sm font-medium leading-relaxed text-black outline-none placeholder:text-zinc-300 focus:ring-4 focus:ring-[#ff5311] sm:min-h-56 sm:text-base"
           />
         </motion.div>
         <div className="mt-5 flex items-center gap-4">
@@ -577,12 +601,8 @@ function QuestionnaireScene({
 
 function NameCardGraphic({
   form,
-  editing = false,
-  onChange,
 }: {
   form: ProfileForm;
-  editing?: boolean;
-  onChange?: (form: ProfileForm) => void;
 }) {
   return (
     <motion.div
@@ -603,46 +623,18 @@ function NameCardGraphic({
         </div>
         <div className="min-w-0">
           <p className="text-xs font-black text-black">姓名:</p>
-          {editing ? (
-            <motion.input
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              value={form.chineseName}
-              maxLength={40}
-              onChange={(event) => onChange?.({ ...form, chineseName: event.target.value })}
-              placeholder="你的名字"
-              aria-label="姓名"
-              className="font-qihei mt-1 h-10 w-full rounded-full border-2 border-transparent bg-white px-4 text-sm font-medium text-black outline-none focus:border-[#ff4f12] sm:h-12 sm:text-base"
-            />
-          ) : (
-            <p className="mt-1 truncate rounded-full bg-zinc-100 px-4 py-2 text-sm font-black text-black">
-              {form.chineseName || "你的名字"}
-            </p>
-          )}
-          <p className="mt-5 text-xs font-black text-black">用户名:</p>
-          {editing ? (
-            <motion.input
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.06 }}
-              value={form.username}
-              maxLength={40}
-              autoCapitalize="none"
-              autoCorrect="off"
-              spellCheck={false}
-              onChange={(event) => onChange?.({ ...form, username: event.target.value })}
-              placeholder="username"
-              aria-label="用户名"
-              className="font-platform mt-1 h-10 w-full rounded-full border-2 border-transparent bg-white px-4 text-sm font-bold text-black outline-none focus:border-[#ff4f12] sm:h-12 sm:text-base"
-            />
-          ) : (
-            <p className="mt-1 truncate rounded-full bg-zinc-100 px-4 py-2 text-sm font-black text-black">
-              {form.username || "你的用户名"}
-            </p>
-          )}
-          <p className="mt-1 text-[10px] font-bold text-zinc-300">
-            {editing ? "修改后将使用新用户名登录" : "自己给自己的名字"}
+          <p className="mt-1 truncate rounded-full bg-zinc-100 px-4 py-2 text-sm font-black text-black">
+            {form.chineseName || form.englishName || "尚未填写"}
           </p>
+          <p className="mt-5 text-xs font-black text-black">用户名:</p>
+          <motion.p
+            layoutId="self-section-brand"
+            transition={spring}
+            className="mt-1 truncate rounded-full bg-zinc-100 px-4 py-2 text-sm font-black text-black"
+          >
+            {form.username}
+          </motion.p>
+          <p className="mt-1 text-[10px] font-bold text-zinc-300">登录身份仅可在账户设置中修改</p>
         </div>
       </div>
     </motion.div>
@@ -651,92 +643,46 @@ function NameCardGraphic({
 
 function CardInviteScene({
   form,
-  onChange,
   onDone,
 }: {
   form: ProfileForm;
-  onChange: (form: ProfileForm) => void;
   onDone: () => void;
 }) {
   const reduceMotion = useReducedMotion();
-  const [editing, setEditing] = useState(false);
-  const usernameValid = form.username.trim().length >= 2 && !/[\s/]/u.test(form.username);
-  const nameValid = form.chineseName.trim().length > 0;
 
   return (
     <SceneShell sceneKey="card-invite">
-      <Brand>Who am I ?</Brand>
       <div className="mx-auto flex min-h-[calc(100svh-10rem)] max-w-5xl flex-col items-center justify-center">
         <div
           data-testid="name-card-pop"
-          className={`exhibition-card-stack relative w-[82%] max-w-3xl sm:w-full ${editing ? "is-editing" : ""}`}
+          className="exhibition-card-stack relative w-[82%] max-w-3xl sm:w-full"
         >
           <div
             data-testid="name-card-bottom"
-            className={`exhibition-card-bottom absolute inset-5 rounded-[3rem] bg-zinc-200 ${editing ? "is-editing" : ""}`}
+            className="exhibition-card-bottom absolute inset-5 rounded-[3rem] bg-zinc-200"
           />
           <div
             data-testid="name-card-top"
-            className={`exhibition-card-top relative ${editing ? "is-editing" : ""}`}
+            className="exhibition-card-top relative"
           >
-            <NameCardGraphic form={form} editing={editing} onChange={onChange} />
+            <NameCardGraphic form={form} />
           </div>
         </div>
-        <AnimatePresence mode="wait">
-          {!editing ? (
-            <motion.button
-              key="edit"
-              layoutId="edit-card-button"
-              type="button"
-              onClick={() => setEditing(true)}
-              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 28, scale: 0.72 }}
-              animate={{
-                opacity: 1,
-                y: 0,
-                scale: 1,
-                transition: reduceMotion
-                  ? { duration: 0.15 }
-                  : { type: "spring", stiffness: 240, damping: 14, delay: 1.52 },
-              }}
-              exit={{
-                opacity: 0,
-                y: 8,
-                scale: 0.92,
-                transition: { duration: 0.18 },
-              }}
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.96 }}
-              className="mt-8 rounded-full bg-[#ff4f12] px-8 py-3 text-lg font-black text-white outline-none focus-visible:ring-4 focus-visible:ring-orange-200"
-            >
-              编辑名片
-            </motion.button>
-          ) : (
-            <motion.div
-              key="done"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              className="mt-8 flex flex-col items-center gap-2"
-            >
-              <ContinueButton
-                onClick={() => {
-                  onChange({
-                    ...form,
-                    username: form.username.trim(),
-                    chineseName: form.chineseName.trim(),
-                  });
-                  onDone();
-                }}
-                label="我填好了"
-                disabled={!usernameValid || !nameValid}
-                wide
-              />
-              <p className="font-qihei text-xs font-medium text-zinc-300">
-                姓名和用户名都需要填写 · 用户名至少 2 个字符且不能包含空格
-              </p>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        <motion.div
+          initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 28, scale: 0.72 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={
+            reduceMotion
+              ? { duration: 0.15 }
+              : { type: "spring", stiffness: 240, damping: 14, delay: 1.52 }
+          }
+          className="mt-8 flex flex-col items-center gap-2"
+        >
+          <ContinueButton onClick={onDone} label="编辑名片" wide />
+          <p className="font-qihei text-xs font-medium text-zinc-300">
+            姓名与用户名请在个人中心修改
+          </p>
+        </motion.div>
       </div>
     </SceneShell>
   );
@@ -748,6 +694,9 @@ function FinalPreview({
   habitatWords,
   selfWords,
   code,
+  published,
+  publishing,
+  onPublish,
   onRestart,
 }: {
   form: ProfileForm;
@@ -755,29 +704,43 @@ function FinalPreview({
   habitatWords: string[];
   selfWords: string[];
   code: string;
+  published: boolean;
+  publishing: boolean;
+  onPublish: () => void;
   onRestart: () => void;
 }) {
   return (
     <SceneShell sceneKey="final-preview">
-      <Brand>My Exhibition</Brand>
       <div className="mx-auto grid min-h-[calc(100svh-10rem)] max-w-6xl items-center gap-10 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
-          <motion.p layoutId="result-label" transition={spring} className="text-sm font-black uppercase tracking-[0.22em] text-[#ff4f12]">
+          <motion.p layoutId="result-label" transition={spring} className="text-sm font-black uppercase tracking-[0.22em] text-[#ff5311]">
             Design complete
           </motion.p>
           <motion.h1 layoutId="hero-title" transition={spring} className="mt-4 text-[clamp(3.5rem,8vw,7rem)] font-black leading-[0.86] tracking-[0.015em]">
             This is<br />your space.
           </motion.h1>
           <p className="mt-6 max-w-lg text-base font-medium leading-relaxed text-zinc-500">
-            你的形容词、问卷与名片已经保存。这里是展览页面的第一张草图，之后还可以继续回来修改。
+            {published
+              ? "你的展览已公开。继续修改草稿不会改变公开页面，重新发布后才会更新。"
+              : "你的形容词与问卷已经保存为私人草稿。确认后再公开展览。"}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href={`/u/${code}`}
-              className="rounded-full bg-[#ff4f12] px-6 py-3 text-sm font-black text-white outline-none transition-transform hover:-translate-y-0.5 focus-visible:ring-4 focus-visible:ring-orange-200"
+            <button
+              type="button"
+              onClick={onPublish}
+              disabled={publishing}
+              className="rounded-full bg-[#ff5311] px-6 py-3 text-sm font-black text-white outline-none transition-transform hover:-translate-y-0.5 focus-visible:ring-4 focus-visible:ring-[#ff5311] disabled:cursor-not-allowed disabled:opacity-50"
             >
-              查看个人主页
-            </Link>
+              {publishing ? "发布中" : published ? "重新发布" : "发布展览"}
+            </button>
+            {published && (
+              <Link
+                href={`/u/${code}`}
+                className="rounded-full border-2 border-black px-6 py-3 text-sm font-black outline-none transition-colors hover:bg-black hover:text-white focus-visible:ring-4 focus-visible:ring-zinc-300"
+              >
+                查看个人主页
+              </Link>
+            )}
             <button
               type="button"
               onClick={onRestart}
@@ -800,7 +763,7 @@ function FinalPreview({
               )}
             </div>
             <div className="p-6">
-              <p className="text-xs font-black text-[#ff4f12]">{habitatWords.join(" · ")}</p>
+              <p className="text-xs font-black text-[#ff5311]">{habitatWords.join(" · ")}</p>
               <h2 className="mt-2 text-3xl font-black tracking-normal">{form.englishName || form.chineseName || username}</h2>
               <p className="mt-2 text-sm font-medium text-zinc-500">{form.bio || "你的第一场 MSA 展览"}</p>
               <div className="mt-6 flex flex-wrap gap-2">
@@ -817,20 +780,29 @@ function FinalPreview({
 }
 
 export default function ExhibitionDesigner({ person }: ExhibitionDesignerProps) {
+  const router = useRouter();
   const reduceMotion = useReducedMotion();
-  const [scene, setScene] = useState(0);
+  const [scene, setScene] = useState(
+    person.exhibitionCompleted
+      ? FINAL_PREVIEW
+      : Math.min(FINAL_PREVIEW, Math.max(0, person.exhibitionStep || 0)),
+  );
   const [habitatWords, setHabitatWords] = useState(person.habitatWords || []);
   const [selfWords, setSelfWords] = useState(person.selfWords || []);
   const [answers, setAnswers] = useState<Record<string, string>>(person.exhibitionAnswers || {});
-  const [form, setForm] = useState<ProfileForm>({
-    username: "",
+  const form: ProfileForm = {
+    username: person.username,
     englishName: person.englishName || "",
-    chineseName: "",
+    chineseName: person.chineseName || "",
     grade: person.grade || "",
     bio: person.bio || "",
     avatarUrl: person.avatarUrl || "",
-  });
+  };
   const [saving, setSaving] = useState(false);
+  const [publishing, setPublishing] = useState(false);
+  const [exhibitionPublished, setExhibitionPublished] = useState(
+    !!person.exhibitionPublishedAt,
+  );
   const [saveError, setSaveError] = useState("");
 
   const questionIndex =
@@ -838,30 +810,64 @@ export default function ExhibitionDesigner({ person }: ExhibitionDesignerProps) 
       ? scene - QUESTION_START
       : -1;
   const progress = useMemo(() => Math.round((scene / FINAL_PREVIEW) * 100), [scene]);
+  const sceneBrand = useMemo(() => {
+    if (scene === 1) return "Your first Exhibition in MSA";
+    if (scene === CARD_INVITE) return "Who am I ?";
+    if (scene === SELF_INTRO || scene === SELF_PICK) return `${form.username}.adj`;
+    if (scene === HABITAT_PICK || scene === HABITAT_RESULT) return "Habitat.adj";
+    if (scene === QUESTIONNAIRE_INTRO || questionIndex >= 0) return "Some Questions";
+    if (scene === FINAL_PREVIEW) return "My Exhibition";
+    return null;
+  }, [form.username, questionIndex, scene]);
+  const sceneBrandLayoutId =
+    scene === SELF_INTRO || scene === SELF_PICK
+      ? "self-section-brand"
+      : scene === HABITAT_PICK || scene === HABITAT_RESULT
+        ? "habitat-section-brand"
+        : undefined;
+
+  async function saveDraft(step: number) {
+    const response = await fetch("/api/me/exhibition", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        habitatWords,
+        selfWords,
+        exhibitionAnswers: answers,
+        step,
+      }),
+    });
+    if (!response.ok) {
+      const data = await response.json().catch(() => ({}));
+      throw new Error(data.error || "保存失败，请稍后再试");
+    }
+  }
+
+  async function moveTo(target: number) {
+    if (saving) return;
+    setSaving(true);
+    setSaveError("");
+    try {
+      await saveDraft(target);
+      setScene(target);
+    } catch (error) {
+      setSaveError(error instanceof Error ? error.message : "保存失败，请稍后再试");
+    } finally {
+      setSaving(false);
+    }
+  }
 
   function next() {
-    setScene((current) => Math.min(FINAL_PREVIEW, current + 1));
+    void moveTo(Math.min(FINAL_PREVIEW, scene + 1));
   }
 
   async function saveAndFinish() {
     setSaving(true);
     setSaveError("");
     try {
-      const response = await fetch("/api/me", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          username: form.username,
-          englishName: form.englishName || null,
-          chineseName: form.chineseName || null,
-          grade: form.grade || null,
-          bio: form.bio || null,
-          avatarUrl: form.avatarUrl || null,
-          habitatWords,
-          selfWords,
-          exhibitionAnswers: answers,
-          exhibitionCompleted: true,
-        }),
+      await saveDraft(FINAL_PREVIEW);
+      const response = await fetch("/api/me/exhibition/complete", {
+        method: "POST",
       });
       if (!response.ok) {
         const data = await response.json().catch(() => ({}));
@@ -875,19 +881,99 @@ export default function ExhibitionDesigner({ person }: ExhibitionDesignerProps) 
     }
   }
 
+  async function publishExhibition() {
+    if (publishing) return;
+    setPublishing(true);
+    setSaveError("");
+    try {
+      const response = await fetch("/api/me/exhibition/publish", {
+        method: "POST",
+      });
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}));
+        throw new Error(data.error || "发布失败，请稍后再试");
+      }
+      setExhibitionPublished(true);
+    } catch (error) {
+      setSaveError(error instanceof Error ? error.message : "发布失败，请稍后再试");
+    } finally {
+      setPublishing(false);
+    }
+  }
+
+  async function restartExhibition() {
+    setSaving(true);
+    setSaveError("");
+    try {
+      const response = await fetch("/api/me/exhibition/restart", {
+        method: "POST",
+      });
+      if (!response.ok) throw new Error("无法重新开始，请稍后再试");
+      setScene(0);
+    } catch (error) {
+      setSaveError(error instanceof Error ? error.message : "无法重新开始，请稍后再试");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function saveAndExit() {
+    if (saving) return;
+    setSaving(true);
+    setSaveError("");
+    try {
+      await saveDraft(scene);
+      router.push("/me");
+    } catch (error) {
+      setSaveError(error instanceof Error ? error.message : "保存失败，请稍后再试");
+      setSaving(false);
+    }
+  }
+
   return (
-    <main className="relative min-h-[100svh] overflow-hidden bg-white text-black selection:bg-[#ff4f12] selection:text-white">
+    <main className="exhibition-scope relative min-h-[100svh] overflow-hidden bg-white text-black selection:bg-[#ff5311] selection:text-white">
       <div className="fixed left-0 top-0 z-50 h-1 bg-zinc-100" style={{ width: "100%" }} aria-hidden="true">
-        <motion.div className="h-full bg-[#ff4f12]" animate={{ width: `${progress}%` }} transition={spring} />
+        <motion.div className="h-full bg-[#ff5311]" animate={{ width: `${progress}%` }} transition={spring} />
       </div>
+      <button
+        type="button"
+        onClick={() => void saveAndExit()}
+        disabled={saving}
+        className="font-qihei fixed left-5 top-5 z-[55] rounded-full bg-white/90 px-4 py-2 text-xs font-semibold text-zinc-500 shadow-sm backdrop-blur hover:text-black sm:left-10 sm:top-8"
+      >
+        {saving ? "保存中" : "保存并返回个人中心"}
+      </button>
       <LayoutGroup>
+        <AnimatePresence mode="sync" initial={false}>
+          {sceneBrand && (
+            <Brand key={sceneBrand} sharedLayoutId={sceneBrandLayoutId}>
+              {sceneBrand}
+            </Brand>
+          )}
+        </AnimatePresence>
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.div
             key={scene}
             data-scene-transition={scene}
-            initial={reduceMotion ? { opacity: 0 } : { y: "100%" }}
-            animate={reduceMotion ? { opacity: 1 } : { y: "0%" }}
-            exit={reduceMotion ? { opacity: 0 } : { y: "-100%" }}
+            initial={
+              reduceMotion
+                ? { opacity: 0 }
+                : scene === SELF_PICK
+                  ? { x: "-100%", y: "0%" }
+                  : scene === SELF_RESULT
+                    ? { opacity: 0, x: "0%", y: "0%" }
+                    : { x: "0%", y: "100%" }
+            }
+            animate={reduceMotion ? { opacity: 1 } : { opacity: 1, x: "0%", y: "0%" }}
+            exit={
+              reduceMotion
+                ? { opacity: 0 }
+                : scene === SELF_INTRO
+                  ? { x: "100%", y: "0%" }
+                  : scene === SELF_PICK
+                    ? { opacity: 0, x: "0%", y: "0%" }
+                    : { x: "0%", y: "-100%" }
+            }
             transition={reduceMotion ? { duration: 0.12 } : { duration: 0.72, ease: [0.76, 0, 0.24, 1] }}
             className="absolute inset-0"
           >
@@ -901,7 +987,6 @@ export default function ExhibitionDesigner({ person }: ExhibitionDesignerProps) 
           )}
           {scene === 1 && (
             <SceneShell sceneKey="path-choice">
-              <Brand>Your first Exhibition in MSA</Brand>
               <div className="mx-auto grid min-h-[calc(100svh-10rem)] max-w-5xl items-center gap-12 sm:grid-cols-2">
                 <div className="text-center opacity-30" aria-disabled="true">
                   <h2 className="text-[clamp(2.8rem,6vw,5rem)] font-black tracking-[0.015em]">Explore</h2>
@@ -916,12 +1001,12 @@ export default function ExhibitionDesigner({ person }: ExhibitionDesignerProps) 
                   whileHover={{ y: -6 }}
                   whileTap={{ scale: 0.98 }}
                   transition={spring}
-                  className="group text-center outline-none focus-visible:ring-4 focus-visible:ring-orange-200"
+                  className="group text-center outline-none focus-visible:ring-4 focus-visible:ring-[#ff5311]"
                 >
                   <h2 className="text-[clamp(2.8rem,6vw,5rem)] font-black tracking-[0.015em]">Design</h2>
                   <p className="mt-2 text-2xl font-black">Your Exhibition</p>
                   <p className="mt-5 text-sm font-bold">设计属于自己在探月的第一个展览吧！</p>
-                  <span className="mx-auto mt-6 flex h-12 w-12 items-center justify-center rounded-full bg-[#ff4f12] text-white transition-transform group-hover:translate-y-1">
+                  <span className="mx-auto mt-6 flex h-12 w-12 items-center justify-center rounded-full bg-[#ff5311] text-white transition-transform group-hover:translate-y-1">
                     <ArrowIcon />
                   </span>
                 </motion.button>
@@ -931,9 +1016,13 @@ export default function ExhibitionDesigner({ person }: ExhibitionDesignerProps) 
           {scene === HABITAT_INTRO && (
             <IntroScene
               sceneKey="habitat-intro"
-              brand="Habitat.adj"
               title="Describe Your Habitat"
               subtitle="你会用什么词形容自己的生活环境？"
+              sharedTitleWord={{
+                prefix: "Describe Your ",
+                word: "Habitat",
+                layoutId: "habitat-section-brand",
+              }}
               onNext={next}
             />
           )}
@@ -955,7 +1044,6 @@ export default function ExhibitionDesigner({ person }: ExhibitionDesignerProps) 
           {scene === QUESTIONNAIRE_INTRO && (
             <IntroScene
               sceneKey="questionnaire-intro"
-              brand="Some Questions"
               title="The Proust Questionnaire"
               subtitle="部分普鲁斯特问卷"
               onNext={next}
@@ -971,18 +1059,17 @@ export default function ExhibitionDesigner({ person }: ExhibitionDesignerProps) 
                   ? saveAndFinish
                   : next
               }
-              onBack={() => setScene((current) => Math.max(QUESTION_START, current - 1))}
+              onBack={() => void moveTo(Math.max(QUESTION_START, scene - 1))}
               saving={saving}
             />
           )}
           {scene === WHO_AM_I && (
             <IntroScene sceneKey="who-am-i" title="Who am I ?" subtitle="我是谁？" onNext={next} />
           )}
-          {scene === CARD_INVITE && <CardInviteScene form={form} onChange={setForm} onDone={next} />}
+          {scene === CARD_INVITE && <CardInviteScene form={form} onDone={next} />}
           {scene === SELF_INTRO && (
             <IntroScene
               sceneKey="self-intro"
-              brand={`${form.username}.adj`}
               title="Describe Yourself"
               subtitle="你会用什么词形容自己？"
               onNext={next}
@@ -1001,13 +1088,16 @@ export default function ExhibitionDesigner({ person }: ExhibitionDesignerProps) 
           )}
           {scene === SELF_RESULT && (
             <SceneShell sceneKey="self-result">
-              <Brand>{form.username}.adj</Brand>
               <div className="mx-auto flex min-h-[calc(100svh-10rem)] max-w-6xl flex-col items-end justify-center text-right">
-                <motion.div layoutId={`word-${selfWords[0]}`} transition={spring}>
-                  <h1 className="text-[clamp(4rem,12vw,10rem)] font-black leading-[0.84] tracking-normal">
+                <div>
+                  <motion.h1
+                    layoutId="self-section-brand"
+                    transition={spring}
+                    className="text-[clamp(4rem,12vw,10rem)] font-black leading-[0.84] tracking-normal"
+                  >
                     {form.username}.adj
-                  </h1>
-                </motion.div>
+                  </motion.h1>
+                </div>
                 <p className="mt-6 text-sm font-medium">{selfWords.join(" · ")} · 形容词</p>
               </div>
               <div className="fixed bottom-7 left-1/2 -translate-x-1/2 sm:bottom-10">
@@ -1022,7 +1112,10 @@ export default function ExhibitionDesigner({ person }: ExhibitionDesignerProps) 
               habitatWords={habitatWords}
               selfWords={selfWords}
               code={person.code}
-              onRestart={() => setScene(0)}
+              published={exhibitionPublished}
+              publishing={publishing}
+              onPublish={publishExhibition}
+              onRestart={() => void restartExhibition()}
             />
           )}
           </motion.div>

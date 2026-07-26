@@ -104,6 +104,7 @@ npm run dev               # 启动开发服务器 → http://localhost:3000
        │  ┌─────────────┐ │
        │  │ /api/*      │ │
         │  │ /me         │ │
+      │  │ /me/exhibition │ │
         │  │ /u/[code]   │ │
         │  │ /loc/[code]  │ │
        │  │ /admin       │ │
@@ -126,6 +127,8 @@ app/
   LoginForm.tsx              # 登录表单（客户端）
   me/
     page.tsx                 # 个人中心：编辑主页 + 我的收藏
+    exhibition/page.tsx      # 独立展览设计流程（草稿恢复、完成、显式发布）
+    ExhibitionDesigner.tsx   # 展览设计器（客户端）
     MeEditForm.tsx           # 编辑表单（客户端）
     FavoritesList.tsx        # 我看见了谁列表（客户端）
   u/[code]/
@@ -140,6 +143,9 @@ app/
     auth/login/route.ts      # POST 学生登录 → session cookie
     auth/logout/route.ts     # POST 清 session cookie
     me/route.ts              # GET / PATCH 自己数据（session 鉴权）
+    me/exhibition/route.ts   # GET / PATCH 私人展览草稿与进度
+    me/exhibition/complete/route.ts  # POST 标记设计完成（不公开）
+    me/exhibition/publish/route.ts   # POST 生成公开展览快照
     me/images/route.ts       # POST 保存 / DELETE 删除图片记录
     upload-url/route.ts      # POST 获取 R2 presigned PUT URL
     favorites/route.ts       # POST 收藏/取消 toggle
@@ -187,6 +193,10 @@ app/generated/prisma/        # Prisma 生成客户端（已提交 git）
 - **Auth fail closed**：`ADMIN_PASSWORD` 和 `SESSION_SECRET` 缺失时直接报错，不使用默认 JWT 密钥
 - **批量导入事务化**：导入账号时任一行失败会整批回滚，不返回半成功账号
 - **主页自动发布**：学生上传头像并保存资料后，主页自动变为可见；管理员仍可通过下架开关隐藏特定页面
+- **展览增量接入**：`/me` 保留资料、头像、图片、收藏与退出功能；动画化设计流程独立位于 `/me/exhibition`
+- **身份与展览分离**：展览 API 不接受 `username`、中文名或其他账户资料，用户名不在展览流程中修改
+- **草稿与公开分离**：词条、问卷和场景进度先保存为私人草稿；完成流程不会自动公开，只有点击“发布展览”才生成独立公开快照
+- **已发布快照稳定**：继续编辑草稿不会即时改变公开页，重新发布后才更新展览内容
 - **微信 UA 引导**：登录页检测微信内置浏览器，提示学生在 Safari/系统默认浏览器中打开，避免微信与 Safari cookie jar 不一致导致「登过却显示未登录」
 
 ## 验证 Check

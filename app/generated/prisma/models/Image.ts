@@ -447,14 +447,6 @@ export type ImageUncheckedUpdateManyWithoutPersonNestedInput = {
   deleteMany?: Prisma.ImageScalarWhereInput | Prisma.ImageScalarWhereInput[]
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type ImageCreateWithoutPersonInput = {
   id?: string
   url: string

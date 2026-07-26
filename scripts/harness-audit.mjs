@@ -185,6 +185,48 @@ function checkOpenRedirect() {
   }
 }
 
+function checkExhibitionBoundaries() {
+  const mePage = read("app/me/page.tsx");
+  for (const component of ["MeEditForm", "FavoritesList", "LogoutButton"]) {
+    if (!mePage.includes(component)) {
+      addFail(`app/me/page.tsx must keep ${component} reachable from /me`);
+    }
+  }
+  if (!mePage.includes('href="/me/exhibition"')) {
+    addFail("/me must provide an additive link to /me/exhibition");
+  }
+
+  const exhibitionApi = read("app/api/me/exhibition/route.ts");
+  if (/\b(username|chineseName)\b/.test(exhibitionApi)) {
+    addFail("exhibition draft API must not accept identity fields");
+  }
+
+  const profileApi = read("app/api/me/route.ts");
+  if (/\.\.\.\([^\n]*username|\{\s*username\s*[,}]/.test(profileApi)) {
+    addFail("/api/me must not update username");
+  }
+
+  const publicPage = read("app/u/[code]/page.tsx");
+  if (/exhibitionCompleted/.test(publicPage)) {
+    addFail("public profile must not use exhibitionCompleted as a visibility gate");
+  }
+  if (!/parsePublishedSnapshot/.test(publicPage)) {
+    addFail("public profile must read exhibition content from a published snapshot");
+  }
+
+  const globals = read("app/globals.css");
+  if (/^button:not\(:disabled\)|^a\[href\]/m.test(globals)) {
+    addFail("global button/link hover behavior must be scoped to .exhibition-scope");
+  }
+  if (!/\.exhibition-scope button:not\(:disabled\)/.test(globals)) {
+    addFail("exhibition interaction styles must be scoped to .exhibition-scope");
+  }
+
+  if (!FAIL.some((message) => /exhibition|\/me|public profile|button\/link/.test(message))) {
+    addPass("exhibition routes, identity, publication, and styles are isolated");
+  }
+}
+
 function checkFindingsLedger() {
   const file = "docs/review-findings.json";
   if (!existsSync(path.join(ROOT, file))) {
@@ -275,6 +317,7 @@ checkJwtFallback();
 checkR2KeyDerivation();
 checkApiMeSelect();
 checkOpenRedirect();
+checkExhibitionBoundaries();
 checkFindingsLedger();
 checkDocsSyncWarning();
 

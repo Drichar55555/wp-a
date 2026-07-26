@@ -20,8 +20,18 @@ export type PersonModel = runtime.Types.Result.DefaultSelection<Prisma.$PersonPa
 
 export type AggregatePerson = {
   _count: PersonCountAggregateOutputType | null
+  _avg: PersonAvgAggregateOutputType | null
+  _sum: PersonSumAggregateOutputType | null
   _min: PersonMinAggregateOutputType | null
   _max: PersonMaxAggregateOutputType | null
+}
+
+export type PersonAvgAggregateOutputType = {
+  exhibitionStep: number | null
+}
+
+export type PersonSumAggregateOutputType = {
+  exhibitionStep: number | null
 }
 
 export type PersonMinAggregateOutputType = {
@@ -35,7 +45,9 @@ export type PersonMinAggregateOutputType = {
   grade: string | null
   bio: string | null
   avatarUrl: string | null
+  exhibitionStep: number | null
   exhibitionCompleted: boolean | null
+  exhibitionPublishedAt: Date | null
   published: boolean | null
   hidden: boolean | null
   updatedAt: Date | null
@@ -53,7 +65,9 @@ export type PersonMaxAggregateOutputType = {
   grade: string | null
   bio: string | null
   avatarUrl: string | null
+  exhibitionStep: number | null
   exhibitionCompleted: boolean | null
+  exhibitionPublishedAt: Date | null
   published: boolean | null
   hidden: boolean | null
   updatedAt: Date | null
@@ -74,7 +88,10 @@ export type PersonCountAggregateOutputType = {
   habitatWords: number
   selfWords: number
   exhibitionAnswers: number
+  exhibitionStep: number
   exhibitionCompleted: number
+  exhibitionPublishedData: number
+  exhibitionPublishedAt: number
   published: number
   hidden: number
   updatedAt: number
@@ -82,6 +99,14 @@ export type PersonCountAggregateOutputType = {
   _all: number
 }
 
+
+export type PersonAvgAggregateInputType = {
+  exhibitionStep?: true
+}
+
+export type PersonSumAggregateInputType = {
+  exhibitionStep?: true
+}
 
 export type PersonMinAggregateInputType = {
   id?: true
@@ -94,7 +119,9 @@ export type PersonMinAggregateInputType = {
   grade?: true
   bio?: true
   avatarUrl?: true
+  exhibitionStep?: true
   exhibitionCompleted?: true
+  exhibitionPublishedAt?: true
   published?: true
   hidden?: true
   updatedAt?: true
@@ -112,7 +139,9 @@ export type PersonMaxAggregateInputType = {
   grade?: true
   bio?: true
   avatarUrl?: true
+  exhibitionStep?: true
   exhibitionCompleted?: true
+  exhibitionPublishedAt?: true
   published?: true
   hidden?: true
   updatedAt?: true
@@ -133,7 +162,10 @@ export type PersonCountAggregateInputType = {
   habitatWords?: true
   selfWords?: true
   exhibitionAnswers?: true
+  exhibitionStep?: true
   exhibitionCompleted?: true
+  exhibitionPublishedData?: true
+  exhibitionPublishedAt?: true
   published?: true
   hidden?: true
   updatedAt?: true
@@ -148,13 +180,13 @@ export type PersonAggregateArgs<ExtArgs extends runtime.Types.Extensions.Interna
   where?: Prisma.PersonWhereInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-   * 
+  *
    * Determine the order of People to fetch.
    */
   orderBy?: Prisma.PersonOrderByWithRelationInput | Prisma.PersonOrderByWithRelationInput[]
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-   * 
+  *
    * Sets the start position
    */
   cursor?: Prisma.PersonWhereUniqueInput
@@ -176,6 +208,18 @@ export type PersonAggregateArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Count returned People
   **/
   _count?: true | PersonCountAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+    *
+   * Select which fields to average
+  **/
+  _avg?: PersonAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+    *
+   * Select which fields to sum
+  **/
+  _sum?: PersonSumAggregateInputType
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
@@ -209,6 +253,8 @@ export type PersonGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   _count?: PersonCountAggregateInputType | true
+  _avg?: PersonAvgAggregateInputType
+  _sum?: PersonSumAggregateInputType
   _min?: PersonMinAggregateInputType
   _max?: PersonMaxAggregateInputType
 }
@@ -227,12 +273,17 @@ export type PersonGroupByOutputType = {
   habitatWords: string[]
   selfWords: string[]
   exhibitionAnswers: runtime.JsonValue | null
+  exhibitionStep: number
   exhibitionCompleted: boolean
+  exhibitionPublishedData: runtime.JsonValue | null
+  exhibitionPublishedAt: Date | null
   published: boolean
   hidden: boolean
   updatedAt: Date
   createdAt: Date
   _count: PersonCountAggregateOutputType | null
+  _avg: PersonAvgAggregateOutputType | null
+  _sum: PersonSumAggregateOutputType | null
   _min: PersonMinAggregateOutputType | null
   _max: PersonMaxAggregateOutputType | null
 }
@@ -269,7 +320,10 @@ export type PersonWhereInput = {
   habitatWords?: Prisma.StringNullableListFilter<"Person">
   selfWords?: Prisma.StringNullableListFilter<"Person">
   exhibitionAnswers?: Prisma.JsonNullableFilter<"Person">
+  exhibitionStep?: Prisma.IntFilter<"Person"> | number
   exhibitionCompleted?: Prisma.BoolFilter<"Person"> | boolean
+  exhibitionPublishedData?: Prisma.JsonNullableFilter<"Person">
+  exhibitionPublishedAt?: Prisma.DateTimeNullableFilter<"Person"> | Date | string | null
   published?: Prisma.BoolFilter<"Person"> | boolean
   hidden?: Prisma.BoolFilter<"Person"> | boolean
   updatedAt?: Prisma.DateTimeFilter<"Person"> | Date | string
@@ -294,7 +348,10 @@ export type PersonOrderByWithRelationInput = {
   habitatWords?: Prisma.SortOrder
   selfWords?: Prisma.SortOrder
   exhibitionAnswers?: Prisma.SortOrderInput | Prisma.SortOrder
+  exhibitionStep?: Prisma.SortOrder
   exhibitionCompleted?: Prisma.SortOrder
+  exhibitionPublishedData?: Prisma.SortOrderInput | Prisma.SortOrder
+  exhibitionPublishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   published?: Prisma.SortOrder
   hidden?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -322,7 +379,10 @@ export type PersonWhereUniqueInput = Prisma.AtLeast<{
   habitatWords?: Prisma.StringNullableListFilter<"Person">
   selfWords?: Prisma.StringNullableListFilter<"Person">
   exhibitionAnswers?: Prisma.JsonNullableFilter<"Person">
+  exhibitionStep?: Prisma.IntFilter<"Person"> | number
   exhibitionCompleted?: Prisma.BoolFilter<"Person"> | boolean
+  exhibitionPublishedData?: Prisma.JsonNullableFilter<"Person">
+  exhibitionPublishedAt?: Prisma.DateTimeNullableFilter<"Person"> | Date | string | null
   published?: Prisma.BoolFilter<"Person"> | boolean
   hidden?: Prisma.BoolFilter<"Person"> | boolean
   updatedAt?: Prisma.DateTimeFilter<"Person"> | Date | string
@@ -347,14 +407,19 @@ export type PersonOrderByWithAggregationInput = {
   habitatWords?: Prisma.SortOrder
   selfWords?: Prisma.SortOrder
   exhibitionAnswers?: Prisma.SortOrderInput | Prisma.SortOrder
+  exhibitionStep?: Prisma.SortOrder
   exhibitionCompleted?: Prisma.SortOrder
+  exhibitionPublishedData?: Prisma.SortOrderInput | Prisma.SortOrder
+  exhibitionPublishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   published?: Prisma.SortOrder
   hidden?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.PersonCountOrderByAggregateInput
+  _avg?: Prisma.PersonAvgOrderByAggregateInput
   _max?: Prisma.PersonMaxOrderByAggregateInput
   _min?: Prisma.PersonMinOrderByAggregateInput
+  _sum?: Prisma.PersonSumOrderByAggregateInput
 }
 
 export type PersonScalarWhereWithAggregatesInput = {
@@ -374,7 +439,10 @@ export type PersonScalarWhereWithAggregatesInput = {
   habitatWords?: Prisma.StringNullableListFilter<"Person">
   selfWords?: Prisma.StringNullableListFilter<"Person">
   exhibitionAnswers?: Prisma.JsonNullableWithAggregatesFilter<"Person">
+  exhibitionStep?: Prisma.IntWithAggregatesFilter<"Person"> | number
   exhibitionCompleted?: Prisma.BoolWithAggregatesFilter<"Person"> | boolean
+  exhibitionPublishedData?: Prisma.JsonNullableWithAggregatesFilter<"Person">
+  exhibitionPublishedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Person"> | Date | string | null
   published?: Prisma.BoolWithAggregatesFilter<"Person"> | boolean
   hidden?: Prisma.BoolWithAggregatesFilter<"Person"> | boolean
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Person"> | Date | string
@@ -395,7 +463,10 @@ export type PersonCreateInput = {
   habitatWords?: Prisma.PersonCreatehabitatWordsInput | string[]
   selfWords?: Prisma.PersonCreateselfWordsInput | string[]
   exhibitionAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionStep?: number
   exhibitionCompleted?: boolean
+  exhibitionPublishedData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionPublishedAt?: Date | string | null
   published?: boolean
   hidden?: boolean
   updatedAt?: Date | string
@@ -420,7 +491,10 @@ export type PersonUncheckedCreateInput = {
   habitatWords?: Prisma.PersonCreatehabitatWordsInput | string[]
   selfWords?: Prisma.PersonCreateselfWordsInput | string[]
   exhibitionAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionStep?: number
   exhibitionCompleted?: boolean
+  exhibitionPublishedData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionPublishedAt?: Date | string | null
   published?: boolean
   hidden?: boolean
   updatedAt?: Date | string
@@ -445,7 +519,10 @@ export type PersonUpdateInput = {
   habitatWords?: Prisma.PersonUpdatehabitatWordsInput | string[]
   selfWords?: Prisma.PersonUpdateselfWordsInput | string[]
   exhibitionAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionStep?: Prisma.IntFieldUpdateOperationsInput | number
   exhibitionCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  exhibitionPublishedData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionPublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -470,7 +547,10 @@ export type PersonUncheckedUpdateInput = {
   habitatWords?: Prisma.PersonUpdatehabitatWordsInput | string[]
   selfWords?: Prisma.PersonUpdateselfWordsInput | string[]
   exhibitionAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionStep?: Prisma.IntFieldUpdateOperationsInput | number
   exhibitionCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  exhibitionPublishedData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionPublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -495,7 +575,10 @@ export type PersonCreateManyInput = {
   habitatWords?: Prisma.PersonCreatehabitatWordsInput | string[]
   selfWords?: Prisma.PersonCreateselfWordsInput | string[]
   exhibitionAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionStep?: number
   exhibitionCompleted?: boolean
+  exhibitionPublishedData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionPublishedAt?: Date | string | null
   published?: boolean
   hidden?: boolean
   updatedAt?: Date | string
@@ -516,7 +599,10 @@ export type PersonUpdateManyMutationInput = {
   habitatWords?: Prisma.PersonUpdatehabitatWordsInput | string[]
   selfWords?: Prisma.PersonUpdateselfWordsInput | string[]
   exhibitionAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionStep?: Prisma.IntFieldUpdateOperationsInput | number
   exhibitionCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  exhibitionPublishedData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionPublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -537,7 +623,10 @@ export type PersonUncheckedUpdateManyInput = {
   habitatWords?: Prisma.PersonUpdatehabitatWordsInput | string[]
   selfWords?: Prisma.PersonUpdateselfWordsInput | string[]
   exhibitionAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionStep?: Prisma.IntFieldUpdateOperationsInput | number
   exhibitionCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  exhibitionPublishedData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionPublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -566,11 +655,18 @@ export type PersonCountOrderByAggregateInput = {
   habitatWords?: Prisma.SortOrder
   selfWords?: Prisma.SortOrder
   exhibitionAnswers?: Prisma.SortOrder
+  exhibitionStep?: Prisma.SortOrder
   exhibitionCompleted?: Prisma.SortOrder
+  exhibitionPublishedData?: Prisma.SortOrder
+  exhibitionPublishedAt?: Prisma.SortOrder
   published?: Prisma.SortOrder
   hidden?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+}
+
+export type PersonAvgOrderByAggregateInput = {
+  exhibitionStep?: Prisma.SortOrder
 }
 
 export type PersonMaxOrderByAggregateInput = {
@@ -584,7 +680,9 @@ export type PersonMaxOrderByAggregateInput = {
   grade?: Prisma.SortOrder
   bio?: Prisma.SortOrder
   avatarUrl?: Prisma.SortOrder
+  exhibitionStep?: Prisma.SortOrder
   exhibitionCompleted?: Prisma.SortOrder
+  exhibitionPublishedAt?: Prisma.SortOrder
   published?: Prisma.SortOrder
   hidden?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -602,11 +700,17 @@ export type PersonMinOrderByAggregateInput = {
   grade?: Prisma.SortOrder
   bio?: Prisma.SortOrder
   avatarUrl?: Prisma.SortOrder
+  exhibitionStep?: Prisma.SortOrder
   exhibitionCompleted?: Prisma.SortOrder
+  exhibitionPublishedAt?: Prisma.SortOrder
   published?: Prisma.SortOrder
   hidden?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+}
+
+export type PersonSumOrderByAggregateInput = {
+  exhibitionStep?: Prisma.SortOrder
 }
 
 export type PersonScalarRelationFilter = {
@@ -640,8 +744,20 @@ export type PersonUpdateselfWordsInput = {
   push?: string | string[]
 }
 
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type BoolFieldUpdateOperationsInput = {
   set?: boolean
+}
+
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -718,7 +834,10 @@ export type PersonCreateWithoutImagesInput = {
   habitatWords?: Prisma.PersonCreatehabitatWordsInput | string[]
   selfWords?: Prisma.PersonCreateselfWordsInput | string[]
   exhibitionAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionStep?: number
   exhibitionCompleted?: boolean
+  exhibitionPublishedData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionPublishedAt?: Date | string | null
   published?: boolean
   hidden?: boolean
   updatedAt?: Date | string
@@ -742,7 +861,10 @@ export type PersonUncheckedCreateWithoutImagesInput = {
   habitatWords?: Prisma.PersonCreatehabitatWordsInput | string[]
   selfWords?: Prisma.PersonCreateselfWordsInput | string[]
   exhibitionAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionStep?: number
   exhibitionCompleted?: boolean
+  exhibitionPublishedData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionPublishedAt?: Date | string | null
   published?: boolean
   hidden?: boolean
   updatedAt?: Date | string
@@ -782,7 +904,10 @@ export type PersonUpdateWithoutImagesInput = {
   habitatWords?: Prisma.PersonUpdatehabitatWordsInput | string[]
   selfWords?: Prisma.PersonUpdateselfWordsInput | string[]
   exhibitionAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionStep?: Prisma.IntFieldUpdateOperationsInput | number
   exhibitionCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  exhibitionPublishedData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionPublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -806,7 +931,10 @@ export type PersonUncheckedUpdateWithoutImagesInput = {
   habitatWords?: Prisma.PersonUpdatehabitatWordsInput | string[]
   selfWords?: Prisma.PersonUpdateselfWordsInput | string[]
   exhibitionAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionStep?: Prisma.IntFieldUpdateOperationsInput | number
   exhibitionCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  exhibitionPublishedData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionPublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -830,7 +958,10 @@ export type PersonCreateWithoutLocationInput = {
   habitatWords?: Prisma.PersonCreatehabitatWordsInput | string[]
   selfWords?: Prisma.PersonCreateselfWordsInput | string[]
   exhibitionAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionStep?: number
   exhibitionCompleted?: boolean
+  exhibitionPublishedData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionPublishedAt?: Date | string | null
   published?: boolean
   hidden?: boolean
   updatedAt?: Date | string
@@ -854,7 +985,10 @@ export type PersonUncheckedCreateWithoutLocationInput = {
   habitatWords?: Prisma.PersonCreatehabitatWordsInput | string[]
   selfWords?: Prisma.PersonCreateselfWordsInput | string[]
   exhibitionAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionStep?: number
   exhibitionCompleted?: boolean
+  exhibitionPublishedData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionPublishedAt?: Date | string | null
   published?: boolean
   hidden?: boolean
   updatedAt?: Date | string
@@ -894,7 +1028,10 @@ export type PersonUpdateWithoutLocationInput = {
   habitatWords?: Prisma.PersonUpdatehabitatWordsInput | string[]
   selfWords?: Prisma.PersonUpdateselfWordsInput | string[]
   exhibitionAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionStep?: Prisma.IntFieldUpdateOperationsInput | number
   exhibitionCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  exhibitionPublishedData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionPublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -918,7 +1055,10 @@ export type PersonUncheckedUpdateWithoutLocationInput = {
   habitatWords?: Prisma.PersonUpdatehabitatWordsInput | string[]
   selfWords?: Prisma.PersonUpdateselfWordsInput | string[]
   exhibitionAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionStep?: Prisma.IntFieldUpdateOperationsInput | number
   exhibitionCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  exhibitionPublishedData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionPublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -942,7 +1082,10 @@ export type PersonCreateWithoutFavoritesGivenInput = {
   habitatWords?: Prisma.PersonCreatehabitatWordsInput | string[]
   selfWords?: Prisma.PersonCreateselfWordsInput | string[]
   exhibitionAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionStep?: number
   exhibitionCompleted?: boolean
+  exhibitionPublishedData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionPublishedAt?: Date | string | null
   published?: boolean
   hidden?: boolean
   updatedAt?: Date | string
@@ -966,7 +1109,10 @@ export type PersonUncheckedCreateWithoutFavoritesGivenInput = {
   habitatWords?: Prisma.PersonCreatehabitatWordsInput | string[]
   selfWords?: Prisma.PersonCreateselfWordsInput | string[]
   exhibitionAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionStep?: number
   exhibitionCompleted?: boolean
+  exhibitionPublishedData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionPublishedAt?: Date | string | null
   published?: boolean
   hidden?: boolean
   updatedAt?: Date | string
@@ -995,7 +1141,10 @@ export type PersonCreateWithoutFavoritesReceivedInput = {
   habitatWords?: Prisma.PersonCreatehabitatWordsInput | string[]
   selfWords?: Prisma.PersonCreateselfWordsInput | string[]
   exhibitionAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionStep?: number
   exhibitionCompleted?: boolean
+  exhibitionPublishedData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionPublishedAt?: Date | string | null
   published?: boolean
   hidden?: boolean
   updatedAt?: Date | string
@@ -1019,7 +1168,10 @@ export type PersonUncheckedCreateWithoutFavoritesReceivedInput = {
   habitatWords?: Prisma.PersonCreatehabitatWordsInput | string[]
   selfWords?: Prisma.PersonCreateselfWordsInput | string[]
   exhibitionAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionStep?: number
   exhibitionCompleted?: boolean
+  exhibitionPublishedData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionPublishedAt?: Date | string | null
   published?: boolean
   hidden?: boolean
   updatedAt?: Date | string
@@ -1059,7 +1211,10 @@ export type PersonUpdateWithoutFavoritesGivenInput = {
   habitatWords?: Prisma.PersonUpdatehabitatWordsInput | string[]
   selfWords?: Prisma.PersonUpdateselfWordsInput | string[]
   exhibitionAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionStep?: Prisma.IntFieldUpdateOperationsInput | number
   exhibitionCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  exhibitionPublishedData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionPublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1083,7 +1238,10 @@ export type PersonUncheckedUpdateWithoutFavoritesGivenInput = {
   habitatWords?: Prisma.PersonUpdatehabitatWordsInput | string[]
   selfWords?: Prisma.PersonUpdateselfWordsInput | string[]
   exhibitionAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionStep?: Prisma.IntFieldUpdateOperationsInput | number
   exhibitionCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  exhibitionPublishedData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionPublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1118,7 +1276,10 @@ export type PersonUpdateWithoutFavoritesReceivedInput = {
   habitatWords?: Prisma.PersonUpdatehabitatWordsInput | string[]
   selfWords?: Prisma.PersonUpdateselfWordsInput | string[]
   exhibitionAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionStep?: Prisma.IntFieldUpdateOperationsInput | number
   exhibitionCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  exhibitionPublishedData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionPublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1142,7 +1303,10 @@ export type PersonUncheckedUpdateWithoutFavoritesReceivedInput = {
   habitatWords?: Prisma.PersonUpdatehabitatWordsInput | string[]
   selfWords?: Prisma.PersonUpdateselfWordsInput | string[]
   exhibitionAnswers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionStep?: Prisma.IntFieldUpdateOperationsInput | number
   exhibitionCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  exhibitionPublishedData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  exhibitionPublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   hidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1215,7 +1379,10 @@ export type PersonSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   habitatWords?: boolean
   selfWords?: boolean
   exhibitionAnswers?: boolean
+  exhibitionStep?: boolean
   exhibitionCompleted?: boolean
+  exhibitionPublishedData?: boolean
+  exhibitionPublishedAt?: boolean
   published?: boolean
   hidden?: boolean
   updatedAt?: boolean
@@ -1241,7 +1408,10 @@ export type PersonSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   habitatWords?: boolean
   selfWords?: boolean
   exhibitionAnswers?: boolean
+  exhibitionStep?: boolean
   exhibitionCompleted?: boolean
+  exhibitionPublishedData?: boolean
+  exhibitionPublishedAt?: boolean
   published?: boolean
   hidden?: boolean
   updatedAt?: boolean
@@ -1262,7 +1432,10 @@ export type PersonSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   habitatWords?: boolean
   selfWords?: boolean
   exhibitionAnswers?: boolean
+  exhibitionStep?: boolean
   exhibitionCompleted?: boolean
+  exhibitionPublishedData?: boolean
+  exhibitionPublishedAt?: boolean
   published?: boolean
   hidden?: boolean
   updatedAt?: boolean
@@ -1283,14 +1456,17 @@ export type PersonSelectScalar = {
   habitatWords?: boolean
   selfWords?: boolean
   exhibitionAnswers?: boolean
+  exhibitionStep?: boolean
   exhibitionCompleted?: boolean
+  exhibitionPublishedData?: boolean
+  exhibitionPublishedAt?: boolean
   published?: boolean
   hidden?: boolean
   updatedAt?: boolean
   createdAt?: boolean
 }
 
-export type PersonOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "editToken" | "username" | "passwordHash" | "englishName" | "chineseName" | "grade" | "bio" | "avatarUrl" | "habitatWords" | "selfWords" | "exhibitionAnswers" | "exhibitionCompleted" | "published" | "hidden" | "updatedAt" | "createdAt", ExtArgs["result"]["person"]>
+export type PersonOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "editToken" | "username" | "passwordHash" | "englishName" | "chineseName" | "grade" | "bio" | "avatarUrl" | "habitatWords" | "selfWords" | "exhibitionAnswers" | "exhibitionStep" | "exhibitionCompleted" | "exhibitionPublishedData" | "exhibitionPublishedAt" | "published" | "hidden" | "updatedAt" | "createdAt", ExtArgs["result"]["person"]>
 export type PersonInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   images?: boolean | Prisma.Person$imagesArgs<ExtArgs>
   favoritesGiven?: boolean | Prisma.Person$favoritesGivenArgs<ExtArgs>
@@ -1323,7 +1499,10 @@ export type $PersonPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     habitatWords: string[]
     selfWords: string[]
     exhibitionAnswers: runtime.JsonValue | null
+    exhibitionStep: number
     exhibitionCompleted: boolean
+    exhibitionPublishedData: runtime.JsonValue | null
+    exhibitionPublishedAt: Date | null
     published: boolean
     hidden: boolean
     updatedAt: Date
@@ -1768,7 +1947,10 @@ export interface PersonFieldRefs {
   readonly habitatWords: Prisma.FieldRef<"Person", 'String[]'>
   readonly selfWords: Prisma.FieldRef<"Person", 'String[]'>
   readonly exhibitionAnswers: Prisma.FieldRef<"Person", 'Json'>
+  readonly exhibitionStep: Prisma.FieldRef<"Person", 'Int'>
   readonly exhibitionCompleted: Prisma.FieldRef<"Person", 'Boolean'>
+  readonly exhibitionPublishedData: Prisma.FieldRef<"Person", 'Json'>
+  readonly exhibitionPublishedAt: Prisma.FieldRef<"Person", 'DateTime'>
   readonly published: Prisma.FieldRef<"Person", 'Boolean'>
   readonly hidden: Prisma.FieldRef<"Person", 'Boolean'>
   readonly updatedAt: Prisma.FieldRef<"Person", 'DateTime'>

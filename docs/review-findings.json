@@ -73,5 +73,73 @@
     ],
     "expectedFix": "When all Serializable-transaction retries are exhausted due to P2034, the endpoint returns the explicit 503 retry-exhaustion response instead of throwing an unhandled 500.",
     "verification": "app/api/me/images/route.ts breaks out of the retry loop on the final P2034 attempt, allowing the 503 response to be returned."
+  },
+  {
+    "id": "OWK-007",
+    "title": "Exhibition flow overwrites account identity",
+    "severity": "P0",
+    "status": "fixed",
+    "source": "pr-5-review",
+    "evidence": [
+      "app/me/ExhibitionDesigner.tsx",
+      "app/api/me/route.ts",
+      "app/api/me/exhibition/route.ts"
+    ],
+    "expectedFix": "The exhibition flow treats username and profile names as read-only and no exhibition endpoint accepts identity fields.",
+    "verification": "The designer initializes identity from Person and renders it read-only; both profile and exhibition APIs reject unsupported username payloads with 400."
+  },
+  {
+    "id": "OWK-008",
+    "title": "Exhibition replacement removes original personal-center features",
+    "severity": "P1",
+    "status": "fixed",
+    "source": "pr-5-review",
+    "evidence": [
+      "app/me/page.tsx",
+      "app/me/exhibition/page.tsx"
+    ],
+    "expectedFix": "Keep profile, avatar, gallery, favorites, share, location and logout on /me; expose the designer as an additive route.",
+    "verification": "/me again renders MeEditForm, FavoritesList and LogoutButton and links to the authenticated /me/exhibition route."
+  },
+  {
+    "id": "OWK-009",
+    "title": "Completed exhibitions restart and unfinished work is not persisted",
+    "severity": "P1",
+    "status": "fixed",
+    "source": "pr-5-review",
+    "evidence": [
+      "prisma/schema.prisma",
+      "app/api/me/exhibition/route.ts",
+      "app/me/ExhibitionDesigner.tsx"
+    ],
+    "expectedFix": "Persist scene progress and draft content, resume incomplete work, and open completed work at final preview.",
+    "verification": "exhibitionStep is saved on navigation and save-and-exit; incomplete users resume that step and completed users initialize at FINAL_PREVIEW."
+  },
+  {
+    "id": "OWK-010",
+    "title": "Completing an exhibition implicitly publishes it",
+    "severity": "P1",
+    "status": "fixed",
+    "source": "pr-5-review",
+    "evidence": [
+      "app/api/me/exhibition/complete/route.ts",
+      "app/api/me/exhibition/publish/route.ts",
+      "app/u/[code]/page.tsx"
+    ],
+    "expectedFix": "Completion remains private until an explicit publish operation creates a public snapshot.",
+    "verification": "Completion only updates completion/progress; publish creates exhibitionPublishedData, and the public route reads only that validated snapshot."
+  },
+  {
+    "id": "OWK-011",
+    "title": "Exhibition typography and hover behavior leak globally",
+    "severity": "P1",
+    "status": "fixed",
+    "source": "pr-5-review",
+    "evidence": [
+      "app/globals.css",
+      "app/layout.tsx"
+    ],
+    "expectedFix": "Restore the global Geist baseline and scope exhibition typography, interaction and reduced-motion styles.",
+    "verification": "Global Geist variables and Arial body fallback are restored; exhibition selectors are rooted under .exhibition-scope and harness-audit enforces the boundary."
   }
 ]
