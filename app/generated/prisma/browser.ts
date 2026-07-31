@@ -97,3 +97,8 @@ export type ArtworkPublicId = Prisma.ArtworkPublicIdModel
  *
  */
 export type AdminAuditLog = Prisma.AdminAuditLogModel
+/**
+ * Model IdempotencyRecord
+ *
+ */
+export type IdempotencyRecord = Prisma.IdempotencyRecordModel

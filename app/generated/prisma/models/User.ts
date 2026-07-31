@@ -312,6 +312,7 @@ export type UserWhereInput = {
   artworkPublicIds?: Prisma.ArtworkPublicIdListRelationFilter
   auditLogs?: Prisma.AdminAuditLogListRelationFilter
   settingsUpdates?: Prisma.EventSettingsListRelationFilter
+  idempotency?: Prisma.IdempotencyRecordListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -339,6 +340,7 @@ export type UserOrderByWithRelationInput = {
   artworkPublicIds?: Prisma.ArtworkPublicIdOrderByRelationAggregateInput
   auditLogs?: Prisma.AdminAuditLogOrderByRelationAggregateInput
   settingsUpdates?: Prisma.EventSettingsOrderByRelationAggregateInput
+  idempotency?: Prisma.IdempotencyRecordOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -371,6 +373,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   artworkPublicIds?: Prisma.ArtworkPublicIdListRelationFilter
   auditLogs?: Prisma.AdminAuditLogListRelationFilter
   settingsUpdates?: Prisma.EventSettingsListRelationFilter
+  idempotency?: Prisma.IdempotencyRecordListRelationFilter
 }, "id" | "eventId_issuer_externalSubject" | "id_eventId">
 
 export type UserOrderByWithAggregationInput = {
@@ -442,6 +445,7 @@ export type UserCreateInput = {
   artworkPublicIds?: Prisma.ArtworkPublicIdCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AdminAuditLogCreateNestedManyWithoutActorInput
   settingsUpdates?: Prisma.EventSettingsCreateNestedManyWithoutUpdaterInput
+  idempotency?: Prisma.IdempotencyRecordCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -467,6 +471,7 @@ export type UserUncheckedCreateInput = {
   artworkPublicIds?: Prisma.ArtworkPublicIdUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AdminAuditLogUncheckedCreateNestedManyWithoutActorInput
   settingsUpdates?: Prisma.EventSettingsUncheckedCreateNestedManyWithoutUpdaterInput
+  idempotency?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -492,6 +497,7 @@ export type UserUpdateInput = {
   artworkPublicIds?: Prisma.ArtworkPublicIdUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AdminAuditLogUpdateManyWithoutActorNestedInput
   settingsUpdates?: Prisma.EventSettingsUpdateManyWithoutUpdaterNestedInput
+  idempotency?: Prisma.IdempotencyRecordUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -517,6 +523,7 @@ export type UserUncheckedUpdateInput = {
   artworkPublicIds?: Prisma.ArtworkPublicIdUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AdminAuditLogUncheckedUpdateManyWithoutActorNestedInput
   settingsUpdates?: Prisma.EventSettingsUncheckedUpdateManyWithoutUpdaterNestedInput
+  idempotency?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -854,6 +861,20 @@ export type UserUpdateOneWithoutAuditLogsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAuditLogsInput, Prisma.UserUpdateWithoutAuditLogsInput>, Prisma.UserUncheckedUpdateWithoutAuditLogsInput>
 }
 
+export type UserCreateNestedOneWithoutIdempotencyInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutIdempotencyInput, Prisma.UserUncheckedCreateWithoutIdempotencyInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutIdempotencyInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutIdempotencyNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutIdempotencyInput, Prisma.UserUncheckedCreateWithoutIdempotencyInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutIdempotencyInput
+  upsert?: Prisma.UserUpsertWithoutIdempotencyInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutIdempotencyInput, Prisma.UserUpdateWithoutIdempotencyInput>, Prisma.UserUncheckedUpdateWithoutIdempotencyInput>
+}
+
 export type UserCreateWithoutEventInput = {
   id?: string
   issuer: string
@@ -876,6 +897,7 @@ export type UserCreateWithoutEventInput = {
   artworkPublicIds?: Prisma.ArtworkPublicIdCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AdminAuditLogCreateNestedManyWithoutActorInput
   settingsUpdates?: Prisma.EventSettingsCreateNestedManyWithoutUpdaterInput
+  idempotency?: Prisma.IdempotencyRecordCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutEventInput = {
@@ -900,6 +922,7 @@ export type UserUncheckedCreateWithoutEventInput = {
   artworkPublicIds?: Prisma.ArtworkPublicIdUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AdminAuditLogUncheckedCreateNestedManyWithoutActorInput
   settingsUpdates?: Prisma.EventSettingsUncheckedCreateNestedManyWithoutUpdaterInput
+  idempotency?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutEventInput = {
@@ -972,6 +995,7 @@ export type UserCreateWithoutSettingsUpdatesInput = {
   anonymousIds?: Prisma.EventAnonymousIdCreateNestedManyWithoutUserInput
   artworkPublicIds?: Prisma.ArtworkPublicIdCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AdminAuditLogCreateNestedManyWithoutActorInput
+  idempotency?: Prisma.IdempotencyRecordCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSettingsUpdatesInput = {
@@ -996,6 +1020,7 @@ export type UserUncheckedCreateWithoutSettingsUpdatesInput = {
   anonymousIds?: Prisma.EventAnonymousIdUncheckedCreateNestedManyWithoutUserInput
   artworkPublicIds?: Prisma.ArtworkPublicIdUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AdminAuditLogUncheckedCreateNestedManyWithoutActorInput
+  idempotency?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSettingsUpdatesInput = {
@@ -1036,6 +1061,7 @@ export type UserUpdateWithoutSettingsUpdatesInput = {
   anonymousIds?: Prisma.EventAnonymousIdUpdateManyWithoutUserNestedInput
   artworkPublicIds?: Prisma.ArtworkPublicIdUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AdminAuditLogUpdateManyWithoutActorNestedInput
+  idempotency?: Prisma.IdempotencyRecordUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSettingsUpdatesInput = {
@@ -1060,6 +1086,7 @@ export type UserUncheckedUpdateWithoutSettingsUpdatesInput = {
   anonymousIds?: Prisma.EventAnonymousIdUncheckedUpdateManyWithoutUserNestedInput
   artworkPublicIds?: Prisma.ArtworkPublicIdUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AdminAuditLogUncheckedUpdateManyWithoutActorNestedInput
+  idempotency?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutGroupInput = {
@@ -1084,6 +1111,7 @@ export type UserCreateWithoutGroupInput = {
   artworkPublicIds?: Prisma.ArtworkPublicIdCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AdminAuditLogCreateNestedManyWithoutActorInput
   settingsUpdates?: Prisma.EventSettingsCreateNestedManyWithoutUpdaterInput
+  idempotency?: Prisma.IdempotencyRecordCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutGroupInput = {
@@ -1107,6 +1135,7 @@ export type UserUncheckedCreateWithoutGroupInput = {
   artworkPublicIds?: Prisma.ArtworkPublicIdUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AdminAuditLogUncheckedCreateNestedManyWithoutActorInput
   settingsUpdates?: Prisma.EventSettingsUncheckedCreateNestedManyWithoutUpdaterInput
+  idempotency?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutGroupInput = {
@@ -1157,6 +1186,7 @@ export type UserCreateWithoutSubmissionsInput = {
   artworkPublicIds?: Prisma.ArtworkPublicIdCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AdminAuditLogCreateNestedManyWithoutActorInput
   settingsUpdates?: Prisma.EventSettingsCreateNestedManyWithoutUpdaterInput
+  idempotency?: Prisma.IdempotencyRecordCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSubmissionsInput = {
@@ -1181,6 +1211,7 @@ export type UserUncheckedCreateWithoutSubmissionsInput = {
   artworkPublicIds?: Prisma.ArtworkPublicIdUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AdminAuditLogUncheckedCreateNestedManyWithoutActorInput
   settingsUpdates?: Prisma.EventSettingsUncheckedCreateNestedManyWithoutUpdaterInput
+  idempotency?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSubmissionsInput = {
@@ -1221,6 +1252,7 @@ export type UserUpdateWithoutSubmissionsInput = {
   artworkPublicIds?: Prisma.ArtworkPublicIdUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AdminAuditLogUpdateManyWithoutActorNestedInput
   settingsUpdates?: Prisma.EventSettingsUpdateManyWithoutUpdaterNestedInput
+  idempotency?: Prisma.IdempotencyRecordUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSubmissionsInput = {
@@ -1245,6 +1277,7 @@ export type UserUncheckedUpdateWithoutSubmissionsInput = {
   artworkPublicIds?: Prisma.ArtworkPublicIdUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AdminAuditLogUncheckedUpdateManyWithoutActorNestedInput
   settingsUpdates?: Prisma.EventSettingsUncheckedUpdateManyWithoutUpdaterNestedInput
+  idempotency?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAssetsInput = {
@@ -1269,6 +1302,7 @@ export type UserCreateWithoutAssetsInput = {
   artworkPublicIds?: Prisma.ArtworkPublicIdCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AdminAuditLogCreateNestedManyWithoutActorInput
   settingsUpdates?: Prisma.EventSettingsCreateNestedManyWithoutUpdaterInput
+  idempotency?: Prisma.IdempotencyRecordCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAssetsInput = {
@@ -1293,6 +1327,7 @@ export type UserUncheckedCreateWithoutAssetsInput = {
   artworkPublicIds?: Prisma.ArtworkPublicIdUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AdminAuditLogUncheckedCreateNestedManyWithoutActorInput
   settingsUpdates?: Prisma.EventSettingsUncheckedCreateNestedManyWithoutUpdaterInput
+  idempotency?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAssetsInput = {
@@ -1333,6 +1368,7 @@ export type UserUpdateWithoutAssetsInput = {
   artworkPublicIds?: Prisma.ArtworkPublicIdUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AdminAuditLogUpdateManyWithoutActorNestedInput
   settingsUpdates?: Prisma.EventSettingsUpdateManyWithoutUpdaterNestedInput
+  idempotency?: Prisma.IdempotencyRecordUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssetsInput = {
@@ -1357,6 +1393,7 @@ export type UserUncheckedUpdateWithoutAssetsInput = {
   artworkPublicIds?: Prisma.ArtworkPublicIdUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AdminAuditLogUncheckedUpdateManyWithoutActorNestedInput
   settingsUpdates?: Prisma.EventSettingsUncheckedUpdateManyWithoutUpdaterNestedInput
+  idempotency?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAnonymousIdsInput = {
@@ -1381,6 +1418,7 @@ export type UserCreateWithoutAnonymousIdsInput = {
   artworkPublicIds?: Prisma.ArtworkPublicIdCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AdminAuditLogCreateNestedManyWithoutActorInput
   settingsUpdates?: Prisma.EventSettingsCreateNestedManyWithoutUpdaterInput
+  idempotency?: Prisma.IdempotencyRecordCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAnonymousIdsInput = {
@@ -1405,6 +1443,7 @@ export type UserUncheckedCreateWithoutAnonymousIdsInput = {
   artworkPublicIds?: Prisma.ArtworkPublicIdUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AdminAuditLogUncheckedCreateNestedManyWithoutActorInput
   settingsUpdates?: Prisma.EventSettingsUncheckedCreateNestedManyWithoutUpdaterInput
+  idempotency?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAnonymousIdsInput = {
@@ -1445,6 +1484,7 @@ export type UserUpdateWithoutAnonymousIdsInput = {
   artworkPublicIds?: Prisma.ArtworkPublicIdUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AdminAuditLogUpdateManyWithoutActorNestedInput
   settingsUpdates?: Prisma.EventSettingsUpdateManyWithoutUpdaterNestedInput
+  idempotency?: Prisma.IdempotencyRecordUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAnonymousIdsInput = {
@@ -1469,6 +1509,7 @@ export type UserUncheckedUpdateWithoutAnonymousIdsInput = {
   artworkPublicIds?: Prisma.ArtworkPublicIdUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AdminAuditLogUncheckedUpdateManyWithoutActorNestedInput
   settingsUpdates?: Prisma.EventSettingsUncheckedUpdateManyWithoutUpdaterNestedInput
+  idempotency?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutArtworkPublicIdsInput = {
@@ -1493,6 +1534,7 @@ export type UserCreateWithoutArtworkPublicIdsInput = {
   anonymousIds?: Prisma.EventAnonymousIdCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AdminAuditLogCreateNestedManyWithoutActorInput
   settingsUpdates?: Prisma.EventSettingsCreateNestedManyWithoutUpdaterInput
+  idempotency?: Prisma.IdempotencyRecordCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutArtworkPublicIdsInput = {
@@ -1517,6 +1559,7 @@ export type UserUncheckedCreateWithoutArtworkPublicIdsInput = {
   anonymousIds?: Prisma.EventAnonymousIdUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AdminAuditLogUncheckedCreateNestedManyWithoutActorInput
   settingsUpdates?: Prisma.EventSettingsUncheckedCreateNestedManyWithoutUpdaterInput
+  idempotency?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutArtworkPublicIdsInput = {
@@ -1557,6 +1600,7 @@ export type UserUpdateWithoutArtworkPublicIdsInput = {
   anonymousIds?: Prisma.EventAnonymousIdUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AdminAuditLogUpdateManyWithoutActorNestedInput
   settingsUpdates?: Prisma.EventSettingsUpdateManyWithoutUpdaterNestedInput
+  idempotency?: Prisma.IdempotencyRecordUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutArtworkPublicIdsInput = {
@@ -1581,6 +1625,7 @@ export type UserUncheckedUpdateWithoutArtworkPublicIdsInput = {
   anonymousIds?: Prisma.EventAnonymousIdUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AdminAuditLogUncheckedUpdateManyWithoutActorNestedInput
   settingsUpdates?: Prisma.EventSettingsUncheckedUpdateManyWithoutUpdaterNestedInput
+  idempotency?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAuditLogsInput = {
@@ -1605,6 +1650,7 @@ export type UserCreateWithoutAuditLogsInput = {
   anonymousIds?: Prisma.EventAnonymousIdCreateNestedManyWithoutUserInput
   artworkPublicIds?: Prisma.ArtworkPublicIdCreateNestedManyWithoutUserInput
   settingsUpdates?: Prisma.EventSettingsCreateNestedManyWithoutUpdaterInput
+  idempotency?: Prisma.IdempotencyRecordCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -1629,6 +1675,7 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   anonymousIds?: Prisma.EventAnonymousIdUncheckedCreateNestedManyWithoutUserInput
   artworkPublicIds?: Prisma.ArtworkPublicIdUncheckedCreateNestedManyWithoutUserInput
   settingsUpdates?: Prisma.EventSettingsUncheckedCreateNestedManyWithoutUpdaterInput
+  idempotency?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -1669,6 +1716,7 @@ export type UserUpdateWithoutAuditLogsInput = {
   anonymousIds?: Prisma.EventAnonymousIdUpdateManyWithoutUserNestedInput
   artworkPublicIds?: Prisma.ArtworkPublicIdUpdateManyWithoutUserNestedInput
   settingsUpdates?: Prisma.EventSettingsUpdateManyWithoutUpdaterNestedInput
+  idempotency?: Prisma.IdempotencyRecordUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -1692,6 +1740,123 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   assets?: Prisma.AssetUncheckedUpdateManyWithoutOwnerNestedInput
   anonymousIds?: Prisma.EventAnonymousIdUncheckedUpdateManyWithoutUserNestedInput
   artworkPublicIds?: Prisma.ArtworkPublicIdUncheckedUpdateManyWithoutUserNestedInput
+  settingsUpdates?: Prisma.EventSettingsUncheckedUpdateManyWithoutUpdaterNestedInput
+  idempotency?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutIdempotencyInput = {
+  id?: string
+  issuer: string
+  externalSubject: string
+  email: string
+  displayName: string
+  displayNameSortKey: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  lastLoginAt?: Date | string | null
+  version?: number
+  archivedAt?: Date | string | null
+  archivedBy?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  event: Prisma.EventCreateNestedOneWithoutUsersInput
+  group?: Prisma.GroupCreateNestedOneWithoutUsersInput
+  submissions?: Prisma.SubmissionCreateNestedManyWithoutUserInput
+  assets?: Prisma.AssetCreateNestedManyWithoutOwnerInput
+  anonymousIds?: Prisma.EventAnonymousIdCreateNestedManyWithoutUserInput
+  artworkPublicIds?: Prisma.ArtworkPublicIdCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AdminAuditLogCreateNestedManyWithoutActorInput
+  settingsUpdates?: Prisma.EventSettingsCreateNestedManyWithoutUpdaterInput
+}
+
+export type UserUncheckedCreateWithoutIdempotencyInput = {
+  id?: string
+  eventId: string
+  issuer: string
+  externalSubject: string
+  email: string
+  displayName: string
+  displayNameSortKey: string
+  role?: $Enums.UserRole
+  groupId?: string | null
+  status?: $Enums.UserStatus
+  lastLoginAt?: Date | string | null
+  version?: number
+  archivedAt?: Date | string | null
+  archivedBy?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  submissions?: Prisma.SubmissionUncheckedCreateNestedManyWithoutUserInput
+  assets?: Prisma.AssetUncheckedCreateNestedManyWithoutOwnerInput
+  anonymousIds?: Prisma.EventAnonymousIdUncheckedCreateNestedManyWithoutUserInput
+  artworkPublicIds?: Prisma.ArtworkPublicIdUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AdminAuditLogUncheckedCreateNestedManyWithoutActorInput
+  settingsUpdates?: Prisma.EventSettingsUncheckedCreateNestedManyWithoutUpdaterInput
+}
+
+export type UserCreateOrConnectWithoutIdempotencyInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutIdempotencyInput, Prisma.UserUncheckedCreateWithoutIdempotencyInput>
+}
+
+export type UserUpsertWithoutIdempotencyInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutIdempotencyInput, Prisma.UserUncheckedUpdateWithoutIdempotencyInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutIdempotencyInput, Prisma.UserUncheckedCreateWithoutIdempotencyInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutIdempotencyInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutIdempotencyInput, Prisma.UserUncheckedUpdateWithoutIdempotencyInput>
+}
+
+export type UserUpdateWithoutIdempotencyInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  issuer?: Prisma.StringFieldUpdateOperationsInput | string
+  externalSubject?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  displayNameSortKey?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  event?: Prisma.EventUpdateOneRequiredWithoutUsersNestedInput
+  group?: Prisma.GroupUpdateOneWithoutUsersNestedInput
+  submissions?: Prisma.SubmissionUpdateManyWithoutUserNestedInput
+  assets?: Prisma.AssetUpdateManyWithoutOwnerNestedInput
+  anonymousIds?: Prisma.EventAnonymousIdUpdateManyWithoutUserNestedInput
+  artworkPublicIds?: Prisma.ArtworkPublicIdUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AdminAuditLogUpdateManyWithoutActorNestedInput
+  settingsUpdates?: Prisma.EventSettingsUpdateManyWithoutUpdaterNestedInput
+}
+
+export type UserUncheckedUpdateWithoutIdempotencyInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  eventId?: Prisma.StringFieldUpdateOperationsInput | string
+  issuer?: Prisma.StringFieldUpdateOperationsInput | string
+  externalSubject?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  displayNameSortKey?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  groupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  submissions?: Prisma.SubmissionUncheckedUpdateManyWithoutUserNestedInput
+  assets?: Prisma.AssetUncheckedUpdateManyWithoutOwnerNestedInput
+  anonymousIds?: Prisma.EventAnonymousIdUncheckedUpdateManyWithoutUserNestedInput
+  artworkPublicIds?: Prisma.ArtworkPublicIdUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AdminAuditLogUncheckedUpdateManyWithoutActorNestedInput
   settingsUpdates?: Prisma.EventSettingsUncheckedUpdateManyWithoutUpdaterNestedInput
 }
 
@@ -1735,6 +1900,7 @@ export type UserUpdateWithoutEventInput = {
   artworkPublicIds?: Prisma.ArtworkPublicIdUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AdminAuditLogUpdateManyWithoutActorNestedInput
   settingsUpdates?: Prisma.EventSettingsUpdateManyWithoutUpdaterNestedInput
+  idempotency?: Prisma.IdempotencyRecordUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEventInput = {
@@ -1759,6 +1925,7 @@ export type UserUncheckedUpdateWithoutEventInput = {
   artworkPublicIds?: Prisma.ArtworkPublicIdUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AdminAuditLogUncheckedUpdateManyWithoutActorNestedInput
   settingsUpdates?: Prisma.EventSettingsUncheckedUpdateManyWithoutUpdaterNestedInput
+  idempotency?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutEventInput = {
@@ -1818,6 +1985,7 @@ export type UserUpdateWithoutGroupInput = {
   artworkPublicIds?: Prisma.ArtworkPublicIdUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AdminAuditLogUpdateManyWithoutActorNestedInput
   settingsUpdates?: Prisma.EventSettingsUpdateManyWithoutUpdaterNestedInput
+  idempotency?: Prisma.IdempotencyRecordUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGroupInput = {
@@ -1841,6 +2009,7 @@ export type UserUncheckedUpdateWithoutGroupInput = {
   artworkPublicIds?: Prisma.ArtworkPublicIdUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AdminAuditLogUncheckedUpdateManyWithoutActorNestedInput
   settingsUpdates?: Prisma.EventSettingsUncheckedUpdateManyWithoutUpdaterNestedInput
+  idempotency?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutGroupInput = {
@@ -1872,6 +2041,7 @@ export type UserCountOutputType = {
   artworkPublicIds: number
   auditLogs: number
   settingsUpdates: number
+  idempotency: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1881,6 +2051,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   artworkPublicIds?: boolean | UserCountOutputTypeCountArtworkPublicIdsArgs
   auditLogs?: boolean | UserCountOutputTypeCountAuditLogsArgs
   settingsUpdates?: boolean | UserCountOutputTypeCountSettingsUpdatesArgs
+  idempotency?: boolean | UserCountOutputTypeCountIdempotencyArgs
 }
 
 /**
@@ -1935,6 +2106,13 @@ export type UserCountOutputTypeCountSettingsUpdatesArgs<ExtArgs extends runtime.
   where?: Prisma.EventSettingsWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountIdempotencyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.IdempotencyRecordWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1961,6 +2139,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   artworkPublicIds?: boolean | Prisma.User$artworkPublicIdsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
   settingsUpdates?: boolean | Prisma.User$settingsUpdatesArgs<ExtArgs>
+  idempotency?: boolean | Prisma.User$idempotencyArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -2035,6 +2214,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   artworkPublicIds?: boolean | Prisma.User$artworkPublicIdsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
   settingsUpdates?: boolean | Prisma.User$settingsUpdatesArgs<ExtArgs>
+  idempotency?: boolean | Prisma.User$idempotencyArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2057,6 +2237,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     artworkPublicIds: Prisma.$ArtworkPublicIdPayload<ExtArgs>[]
     auditLogs: Prisma.$AdminAuditLogPayload<ExtArgs>[]
     settingsUpdates: Prisma.$EventSettingsPayload<ExtArgs>[]
+    idempotency: Prisma.$IdempotencyRecordPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2477,6 +2658,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   artworkPublicIds<T extends Prisma.User$artworkPublicIdsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$artworkPublicIdsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ArtworkPublicIdPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditLogs<T extends Prisma.User$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdminAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   settingsUpdates<T extends Prisma.User$settingsUpdatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$settingsUpdatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EventSettingsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  idempotency<T extends Prisma.User$idempotencyArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$idempotencyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IdempotencyRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3078,6 +3260,30 @@ export type User$settingsUpdatesArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.EventSettingsScalarFieldEnum | Prisma.EventSettingsScalarFieldEnum[]
+}
+
+/**
+ * User.idempotency
+ */
+export type User$idempotencyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the IdempotencyRecord
+   */
+  select?: Prisma.IdempotencyRecordSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the IdempotencyRecord
+   */
+  omit?: Prisma.IdempotencyRecordOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.IdempotencyRecordInclude<ExtArgs> | null
+  where?: Prisma.IdempotencyRecordWhereInput
+  orderBy?: Prisma.IdempotencyRecordOrderByWithRelationInput | Prisma.IdempotencyRecordOrderByWithRelationInput[]
+  cursor?: Prisma.IdempotencyRecordWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.IdempotencyRecordScalarFieldEnum | Prisma.IdempotencyRecordScalarFieldEnum[]
 }
 
 /**

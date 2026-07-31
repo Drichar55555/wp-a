@@ -24,6 +24,7 @@ const generatedFiles = [
   "models/EventAnonymousId.ts",
   "models/EventSettings.ts",
   "models/Group.ts",
+  "models/IdempotencyRecord.ts",
   "models/Submission.ts",
   "models/User.ts",
 ];

@@ -1,18 +1,21 @@
-import { NextResponse } from "next/server";
-import { createRequestId, failure } from "@/lib/contracts";
-import { decideArtworkVisibility } from "@/lib/domain/artwork-access";
+import { createRequestId } from "@/lib/contracts";
+import { getArtwork } from "@/lib/server/artwork";
+import { requireActiveUser } from "@/lib/server/formal-session";
+import { jsonFailure, jsonSuccess } from "@/lib/server/http";
 
 interface RouteContext {
   params: Promise<{ publicId: string }>;
 }
 
+const ROUTE = "GET /api/v1/artworks/[publicId]";
+
 export async function GET(_request: Request, context: RouteContext) {
   const requestId = createRequestId();
-  const { publicId } = await context.params;
-  const decision = decideArtworkVisibility("artwork", publicId);
-
-  return NextResponse.json(
-    failure(decision.code, "作品不存在", requestId),
-    { status: 404 },
-  );
+  try {
+    const user = await requireActiveUser();
+    const { publicId } = await context.params;
+    return jsonSuccess(await getArtwork(user, publicId), requestId);
+  } catch (error) {
+    return jsonFailure(error, requestId, ROUTE);
+  }
 }
