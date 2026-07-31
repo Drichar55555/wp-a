@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { createRequestId, failure } from "@/lib/contracts";
+import { decideAccountDeletion } from "@/lib/domain/account-lifecycle";
 
 export async function GET() {
   if (!(await verifyAdminSession())) {
@@ -50,10 +52,23 @@ export async function PATCH(request: NextRequest) {
   return NextResponse.json({ ok: true, person });
 }
 
-export async function DELETE(request: NextRequest) {
-  if (!(await verifyAdminSession())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  const id = request.nextUrl.searchParams.get("id");
-  if (!id) return NextResponse.json({ error: "id required" }, { status: 400 });
-  await prisma.person.delete({ where: { id } });
-  return NextResponse.json({ ok: true });
+export async function DELETE() {
+  const requestId = createRequestId();
+
+  if (!(await verifyAdminSession())) {
+    return NextResponse.json(
+      failure("UNAUTHENTICATED", "未登录", requestId),
+      { status: 401 },
+    );
+  }
+
+  const decision = decideAccountDeletion();
+  return NextResponse.json(
+    failure(
+      decision.code,
+      "当前账号模型不支持安全归档，已拒绝物理删除",
+      requestId,
+    ),
+    { status: 403 },
+  );
 }
