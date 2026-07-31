@@ -114,8 +114,8 @@ model SystemSetting {
 }
 
 model Event {
-  id               String             @id @default(cuid())
-  eventKey         String             @unique @db.VarChar(64)
+  id               String              @id @default(cuid())
+  eventKey         String              @unique @db.VarChar(64)
   name             String
   settings         EventSettings?
   users            User[]
@@ -125,8 +125,9 @@ model Event {
   anonymousIds     EventAnonymousId[]
   artworkPublicIds ArtworkPublicId[]
   auditLogs        AdminAuditLog[]
-  createdAt        DateTime           @default(now())
-  updatedAt        DateTime           @updatedAt
+  idempotency      IdempotencyRecord[]
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
 }
 
 model EventSettings {
@@ -147,30 +148,31 @@ model EventSettings {
 }
 
 model User {
-  id                 String             @id @default(cuid())
+  id                 String              @id @default(cuid())
   eventId            String
-  event              Event              @relation(fields: [eventId], references: [id], onDelete: Restrict)
+  event              Event               @relation(fields: [eventId], references: [id], onDelete: Restrict)
   issuer             String
   externalSubject    String
   email              String
   displayName        String
   displayNameSortKey String
-  role               UserRole           @default(LEARNER)
+  role               UserRole            @default(LEARNER)
   groupId            String?
-  group              Group?             @relation(fields: [groupId, eventId], references: [id, eventId], onDelete: Restrict)
-  status             UserStatus         @default(ACTIVE)
+  group              Group?              @relation(fields: [groupId, eventId], references: [id, eventId], onDelete: Restrict)
+  status             UserStatus          @default(ACTIVE)
   lastLoginAt        DateTime?
-  version            Int                @default(1)
+  version            Int                 @default(1)
   archivedAt         DateTime?
   archivedBy         String?
   submissions        Submission[]
   assets             Asset[]
   anonymousIds       EventAnonymousId[]
   artworkPublicIds   ArtworkPublicId[]
-  auditLogs          AdminAuditLog[]    @relation("AuditActor")
-  settingsUpdates    EventSettings[]    @relation("EventSettingsUpdater")
-  createdAt          DateTime           @default(now())
-  updatedAt          DateTime           @updatedAt
+  auditLogs          AdminAuditLog[]     @relation("AuditActor")
+  settingsUpdates    EventSettings[]     @relation("EventSettingsUpdater")
+  idempotency        IdempotencyRecord[]
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
 
   @@unique([eventId, issuer, externalSubject])
   @@unique([id, eventId])
@@ -321,4 +323,20 @@ model AdminAuditLog {
   @@index([eventId, actorUserId, createdAt])
   @@index([eventId, targetType, targetId, createdAt])
   @@index([eventId, action, createdAt])
+}
+
+model IdempotencyRecord {
+  id          String   @id @default(cuid())
+  eventId     String
+  event       Event    @relation(fields: [eventId], references: [id], onDelete: Restrict)
+  userId      String
+  user        User     @relation(fields: [userId, eventId], references: [id, eventId], onDelete: Restrict)
+  operation   String   @db.VarChar(64)
+  key         String   @db.VarChar(128)
+  payloadHash String   @db.Char(64)
+  response    Json
+  createdAt   DateTime @default(now())
+
+  @@unique([eventId, userId, operation, key])
+  @@index([eventId, createdAt])
 }
