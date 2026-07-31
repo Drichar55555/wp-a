@@ -3,11 +3,12 @@
 ## Source of Truth
 
 Read these before writing code:
-- `docs/01_PRD_OWeek个人主页系统_v1.0.md` — product spec, user flows, states
-- `docs/02_开发文档_OWeek个人主页系统_v1.0.md` — v1.0 tech stack, data model (historical reference)
-- `docs/04_开发文档_v2.0_账号系统迁移.md` — v2.0 account system spec (current executable target)
+- `docs/08_v1.1_工程基线与契约.md` — current executable v1.1 baseline and contract rules
+- `docs/01_PRD_OWeek个人主页系统_v1.0.md` — migration/historical reference only
+- `docs/02_开发文档_OWeek个人主页系统_v1.0.md` — migration/historical reference only
+- `docs/04_开发文档_v2.0_账号系统迁移.md` — migration/historical reference only
 
-The v2.0 dev doc (04) is the current spec. It covers v1.0 constraints that remain valid. Follow it literally — it was written for agents.
+v1.1 is the Source of Truth. The two 2026-07-30 v1.1 collaboration task books have been reviewed and are summarized in doc 08. The full referenced product document, `O-Week 数字迎新作品展与 Package Hunt 网站 v1.1`, was not present in the repository or supplied attachments. Exact values not transcribed in the task books (including Preset combinations, final slot templates, bottle configuration, and Anonymous ID symbols) are blocked and must not be inferred. Older documents may only inform migration and cannot override v1.1.
 
 ## Working Philosophy
 

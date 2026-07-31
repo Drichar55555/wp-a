@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - integration/v11-exhibition
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/oweek?schema=public
+      DIRECT_URL: postgresql://ci:ci@127.0.0.1:5432/oweek?schema=public
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Verify npm version
+        run: test "$(npm --version)" = "10.9.2"
+      - run: npm ci
+      - run: npm run verify:ci
