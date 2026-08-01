@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { verifyStudentSession } from "@/lib/auth";
 import LogoutButton from "@/app/me/LogoutButton";
+import BrowseRulesButton from "@/components/BrowseRulesButton";
 import { settingEnabled } from "@/lib/event-settings";
 
 export default async function AppHome() {
@@ -56,7 +57,7 @@ export default async function AppHome() {
         </Link>
       </nav>
 
-      <footer className="ow-home-footer"><span>完成任一部分即可解锁</span><Link href="/browse">查看规则</Link></footer>
+      <footer className="ow-home-footer"><span>完成任一部分即可解锁</span><BrowseRulesButton /></footer>
     </main>
   );
 }
