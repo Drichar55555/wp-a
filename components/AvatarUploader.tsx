@@ -2,6 +2,7 @@
 
 import { useState, useRef } from "react";
 import imageCompression from "browser-image-compression";
+import PhotoEditor from "@/components/PhotoEditor";
 
 interface AvatarUploaderProps {
   currentUrl: string | null;
@@ -21,6 +22,7 @@ export default function AvatarUploader({
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
   const [failedFile, setFailedFile] = useState<File | null>(null);
+  const [editingFile, setEditingFile] = useState<File | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   async function upload(file: File) {
@@ -43,8 +45,8 @@ export default function AvatarUploader({
 
       if (!presignRes.ok) {
         if (presignRes.status === 401) { onSessionExpired?.(); return; }
-        const err = await presignRes.json();
-        throw new Error(err.error || "获取上传地址失败");
+        const err = await presignRes.json().catch(() => null) as { error?: string } | null;
+        throw new Error(err?.error || `获取上传地址失败（${presignRes.status}）`);
       }
 
       const { putUrl, publicUrl } = await presignRes.json();
@@ -79,11 +81,29 @@ export default function AvatarUploader({
 
   function handleFileSelect(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
-    if (file) upload(file);
+    if (file) setEditingFile(file);
+  }
+
+  function cancelEditing() {
+    setEditingFile(null);
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  }
+
+  async function confirmEditing(file: File) {
+    setEditingFile(null);
+    await upload(file);
   }
 
   return (
     <div>
+      {editingFile && (
+        <PhotoEditor
+          file={editingFile}
+          label={label}
+          onCancel={cancelEditing}
+          onConfirm={confirmEditing}
+        />
+      )}
       <button
         type="button"
         onClick={() => fileInputRef.current?.click()}

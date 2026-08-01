@@ -2,6 +2,7 @@
 
 import { useState, useRef } from "react";
 import imageCompression from "browser-image-compression";
+import PhotoEditor from "@/components/PhotoEditor";
 
 interface DisplayImage {
   id: string;
@@ -29,6 +30,8 @@ export default function ImageGrid({
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
   const [failedFiles, setFailedFiles] = useState<File[]>([]);
+  const [editQueue, setEditQueue] = useState<File[]>([]);
+  const [editedFiles, setEditedFiles] = useState<File[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const activeImages = [...images];
   const remaining = Math.max(0, maxImages - activeImages.length);
@@ -58,8 +61,8 @@ export default function ImageGrid({
 
         if (!presignRes.ok) {
           if (presignRes.status === 401) { onSessionExpired?.(); return; }
-          const err = await presignRes.json();
-          throw new Error(err.error || "获取上传地址失败");
+          const err = await presignRes.json().catch(() => null) as { error?: string } | null;
+          throw new Error(err?.error || `获取上传地址失败（${presignRes.status}）`);
         }
 
         const { putUrl, publicUrl, key } = await presignRes.json();
@@ -96,8 +99,31 @@ export default function ImageGrid({
   }
 
   function handleFilesSelect(e: React.ChangeEvent<HTMLInputElement>) {
-    const files = Array.from(e.target.files || []);
-    if (files.length > 0) uploadFiles(files);
+    const files = Array.from(e.target.files || []).slice(0, remaining);
+    if (files.length > 0) {
+      setEditedFiles([]);
+      setEditQueue(files);
+    }
+  }
+
+  function cancelEditing() {
+    setEditQueue([]);
+    setEditedFiles([]);
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  }
+
+  async function confirmEditing(file: File) {
+    const completed = [...editedFiles, file];
+    const remainingFiles = editQueue.slice(1);
+    if (remainingFiles.length > 0) {
+      setEditedFiles(completed);
+      setEditQueue(remainingFiles);
+      return;
+    }
+
+    setEditQueue([]);
+    setEditedFiles([]);
+    await uploadFiles(completed);
   }
 
   async function handleDelete(imageId: string) {
@@ -116,6 +142,15 @@ export default function ImageGrid({
 
   return (
     <div>
+      {editQueue[0] && (
+        <PhotoEditor
+          key={`${editQueue[0].name}-${editQueue[0].lastModified}-${editQueue.length}`}
+          file={editQueue[0]}
+          label={labels[activeImages.length + editedFiles.length] || "照片"}
+          onCancel={cancelEditing}
+          onConfirm={confirmEditing}
+        />
+      )}
       <div className="grid grid-cols-2 gap-2">
         {activeImages.map((img, index) => (
           <div key={img.id} className="group relative aspect-square overflow-hidden rounded-[var(--radius-tile)] bg-[var(--paper)]">

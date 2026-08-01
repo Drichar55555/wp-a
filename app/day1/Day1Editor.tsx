@@ -57,7 +57,7 @@ export default function Day1Editor({ person, allowEdit = false }: { person: Pers
     <main className="ow-phone ow-enter">
       <OweekHeader title="IT’S ME" action="保存草稿" actionHref="/home" />
       {expired && <div className="mb-8"><SessionExpired /></div>}
-      <div className="flex items-start justify-between gap-4"><div><h1 className="ow-heading">把你拼进这一页。</h1><p className="ow-muted mt-2">点击任意格上传；图片自动居中裁切。</p></div><span className="ow-chip ow-chip-active shrink-0">{completed} / 15</span></div>
+      <div className="flex items-start justify-between gap-4"><div><h1 className="ow-heading">把你拼进这一页。</h1><p className="ow-muted mt-2">点击任意格选择照片；拖动和缩放后再上传。</p></div><span className="ow-chip ow-chip-active shrink-0">{completed} / 15</span></div>
       <div className="mt-8 grid grid-cols-2 gap-2">
         <AvatarUploader currentUrl={avatarUrl} onAvatarChange={saveAvatar} disabled={false} onSessionExpired={() => setExpired(true)} />
         <div className="col-span-2"><ImageGrid images={images} onImagesChange={handleImagesChange} maxImages={14} labels={DAY1_PROMPTS.slice(1)} onSessionExpired={() => setExpired(true)} /></div>

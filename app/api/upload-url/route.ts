@@ -78,8 +78,17 @@ export async function POST(request: NextRequest) {
   const ext = contentType.split("/")[1] || "webp";
   const key = `${session.personId}/${nanoid()}.${ext}`;
 
-  const putUrl = await createPresignedUploadUrl(key, contentType);
-  const publicUrl = getPublicUrl(key);
+  let putUrl: string;
+  let publicUrl: string;
+  try {
+    putUrl = await createPresignedUploadUrl(key, contentType);
+    publicUrl = getPublicUrl(key);
+  } catch {
+    return NextResponse.json(
+      { error: "上传服务尚未配置" },
+      { status: 503 }
+    );
+  }
 
   return NextResponse.json({ putUrl, publicUrl, key });
 }
