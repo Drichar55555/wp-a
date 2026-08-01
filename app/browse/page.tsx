@@ -10,7 +10,7 @@ export default async function BrowsePage({ searchParams }: { searchParams: Promi
   if (!(await settingEnabled("navEnabled"))) redirect("/home");
   const [me, people, nameSetting] = await Promise.all([
     prisma.person.findUnique({ where: { id: session.personId }, select: { day1SubmittedAt: true, day3SubmittedAt: true } }),
-    prisma.person.findMany({ where: { id: { not: session.personId }, hidden: false, OR: [{ day1SubmittedAt: { not: null } }, { day3SubmittedAt: { not: null } }] }, orderBy: [{ role: "desc" }, { groupName: "asc" }, { createdAt: "asc" }], select: { code: true, chineseName: true, englishName: true, role: true, groupName: true, day1SubmittedAt: true, day3SubmittedAt: true } }),
+    prisma.person.findMany({ where: { id: { not: session.personId }, hidden: false }, orderBy: [{ role: "desc" }, { groupName: "asc" }, { createdAt: "asc" }], select: { code: true, chineseName: true, englishName: true, role: true, groupName: true, day1SubmittedAt: true, day3SubmittedAt: true } }),
     prisma.systemSetting.findUnique({ where: { key: "showNames" }, select: { value: true } }),
   ]);
   if (!me) redirect("/");

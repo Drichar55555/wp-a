@@ -142,7 +142,7 @@ body:has(.ow-home) {
   gap: .45rem;
   min-height: 42px;
   border: 1px solid var(--line);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-btn);
   padding: .55rem .85rem;
   background: #fff;
   color: var(--muted);
@@ -185,6 +185,7 @@ body:has(.ow-home) {
   overflow: hidden;
   border: 1.5px solid var(--foreground);
   border-radius: var(--radius-card);
+  background: #fff;
   padding: clamp(11px, 2.5vw, 18px);
   color: var(--foreground);
   text-decoration: none;

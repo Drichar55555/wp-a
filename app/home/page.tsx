@@ -19,6 +19,8 @@ export default async function AppHome() {
   const day1Action = person.day1SubmittedAt ? "查看资料" : day1Started ? "继续填写" : "开始填写";
   const day3Action = person.day3SubmittedAt ? "查看资料" : day3Progress > 0 ? "继续填写" : "开始填写";
   const browseUnlocked = Boolean(person.day1SubmittedAt || person.day3SubmittedAt);
+  const day1InProgress = day1Open && day1Action === "继续填写";
+  const day3InProgress = day3Open && day3Action === "继续填写";
 
   return (
     <main className="ow-phone ow-home ow-enter" aria-label="今日任务">
@@ -34,13 +36,13 @@ export default async function AppHome() {
       </section>
 
       <nav className="ow-home-tasks" aria-label="活动入口">
-        <Link href={day1Open ? "/day1" : "/home"} aria-disabled={!day1Open} className={`ow-home-task ${!day1Open ? "ow-home-task-disabled" : ""}`}>
+        <Link href={day1Open ? "/day1" : "/home"} aria-disabled={!day1Open} className={`ow-home-task ${day1InProgress ? "ow-home-task-accent" : ""} ${!day1Open ? "ow-home-task-disabled" : ""}`}>
           <span className="ow-home-task-top"><b>01</b><span>{!day1Open ? "未开放" : day1Action}</span></span>
           <strong>DAY 1</strong>
           <p>照片拼贴 · {person.day1SubmittedAt ? "已提交" : "未提交"}</p>
           <span className="ow-home-task-arrow" aria-hidden="true">→</span>
         </Link>
-        <Link href={day3Open ? "/day3" : "/home"} aria-disabled={!day3Open} className={`ow-home-task ow-home-task-accent ${!day3Open ? "ow-home-task-disabled" : ""}`}>
+        <Link href={day3Open ? "/day3" : "/home"} aria-disabled={!day3Open} className={`ow-home-task ${day3InProgress ? "ow-home-task-accent" : ""} ${!day3Open ? "ow-home-task-disabled" : ""}`}>
           <span className="ow-home-task-top"><b>03</b><span>{!day3Open ? "未开放" : day3Action}</span></span>
           <strong>DAY 3</strong>
           <p>小瓶子 · {day3Progress} / 64</p>

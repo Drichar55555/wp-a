@@ -10,7 +10,7 @@ export default function BrowseClient({ people, day1Unlocked, day3Unlocked, showN
   const [day, setDay] = useState<1 | 3>(day1Unlocked ? 1 : 3);
   const [gateOpen, setGateOpen] = useState(forceGate || (!day1Unlocked && !day3Unlocked));
   const unlocked = day === 1 ? day1Unlocked : day3Unlocked;
-  const visible = people.filter((person) => day === 1 ? person.day1 : person.day3);
+  const visible = people;
   const seniors = visible.filter((person) => person.role === "SENIOR");
   const learners = visible.filter((person) => person.role !== "SENIOR");
 
