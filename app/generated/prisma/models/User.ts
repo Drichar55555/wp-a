@@ -49,6 +49,7 @@ export type UserMinAggregateOutputType = {
   version: number | null
   archivedAt: Date | null
   archivedBy: string | null
+  appProfileId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -68,6 +69,7 @@ export type UserMaxAggregateOutputType = {
   version: number | null
   archivedAt: Date | null
   archivedBy: string | null
+  appProfileId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -87,6 +89,7 @@ export type UserCountAggregateOutputType = {
   version: number
   archivedAt: number
   archivedBy: number
+  appProfileId: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -116,6 +119,7 @@ export type UserMinAggregateInputType = {
   version?: true
   archivedAt?: true
   archivedBy?: true
+  appProfileId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -135,6 +139,7 @@ export type UserMaxAggregateInputType = {
   version?: true
   archivedAt?: true
   archivedBy?: true
+  appProfileId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -154,6 +159,7 @@ export type UserCountAggregateInputType = {
   version?: true
   archivedAt?: true
   archivedBy?: true
+  appProfileId?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -260,6 +266,7 @@ export type UserGroupByOutputType = {
   version: number
   archivedAt: Date | null
   archivedBy: string | null
+  appProfileId: string | null
   createdAt: Date
   updatedAt: Date
   _count: UserCountAggregateOutputType | null
@@ -302,10 +309,12 @@ export type UserWhereInput = {
   version?: Prisma.IntFilter<"User"> | number
   archivedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   archivedBy?: Prisma.StringNullableFilter<"User"> | string | null
+  appProfileId?: Prisma.StringNullableFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   event?: Prisma.XOR<Prisma.EventScalarRelationFilter, Prisma.EventWhereInput>
   group?: Prisma.XOR<Prisma.GroupNullableScalarRelationFilter, Prisma.GroupWhereInput> | null
+  appProfile?: Prisma.XOR<Prisma.PersonNullableScalarRelationFilter, Prisma.PersonWhereInput> | null
   submissions?: Prisma.SubmissionListRelationFilter
   assets?: Prisma.AssetListRelationFilter
   anonymousIds?: Prisma.EventAnonymousIdListRelationFilter
@@ -330,10 +339,12 @@ export type UserOrderByWithRelationInput = {
   version?: Prisma.SortOrder
   archivedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   archivedBy?: Prisma.SortOrderInput | Prisma.SortOrder
+  appProfileId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   event?: Prisma.EventOrderByWithRelationInput
   group?: Prisma.GroupOrderByWithRelationInput
+  appProfile?: Prisma.PersonOrderByWithRelationInput
   submissions?: Prisma.SubmissionOrderByRelationAggregateInput
   assets?: Prisma.AssetOrderByRelationAggregateInput
   anonymousIds?: Prisma.EventAnonymousIdOrderByRelationAggregateInput
@@ -345,6 +356,7 @@ export type UserOrderByWithRelationInput = {
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  appProfileId?: string
   eventId_issuer_externalSubject?: Prisma.UserEventIdIssuerExternalSubjectCompoundUniqueInput
   id_eventId?: Prisma.UserIdEventIdCompoundUniqueInput
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
@@ -367,6 +379,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   event?: Prisma.XOR<Prisma.EventScalarRelationFilter, Prisma.EventWhereInput>
   group?: Prisma.XOR<Prisma.GroupNullableScalarRelationFilter, Prisma.GroupWhereInput> | null
+  appProfile?: Prisma.XOR<Prisma.PersonNullableScalarRelationFilter, Prisma.PersonWhereInput> | null
   submissions?: Prisma.SubmissionListRelationFilter
   assets?: Prisma.AssetListRelationFilter
   anonymousIds?: Prisma.EventAnonymousIdListRelationFilter
@@ -374,7 +387,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   auditLogs?: Prisma.AdminAuditLogListRelationFilter
   settingsUpdates?: Prisma.EventSettingsListRelationFilter
   idempotency?: Prisma.IdempotencyRecordListRelationFilter
-}, "id" | "eventId_issuer_externalSubject" | "id_eventId">
+}, "id" | "appProfileId" | "eventId_issuer_externalSubject" | "id_eventId">
 
 export type UserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -391,6 +404,7 @@ export type UserOrderByWithAggregationInput = {
   version?: Prisma.SortOrder
   archivedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   archivedBy?: Prisma.SortOrderInput | Prisma.SortOrder
+  appProfileId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
@@ -418,6 +432,7 @@ export type UserScalarWhereWithAggregatesInput = {
   version?: Prisma.IntWithAggregatesFilter<"User"> | number
   archivedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   archivedBy?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  appProfileId?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
 }
@@ -439,6 +454,7 @@ export type UserCreateInput = {
   updatedAt?: Date | string
   event: Prisma.EventCreateNestedOneWithoutUsersInput
   group?: Prisma.GroupCreateNestedOneWithoutUsersInput
+  appProfile?: Prisma.PersonCreateNestedOneWithoutAppUserInput
   submissions?: Prisma.SubmissionCreateNestedManyWithoutUserInput
   assets?: Prisma.AssetCreateNestedManyWithoutOwnerInput
   anonymousIds?: Prisma.EventAnonymousIdCreateNestedManyWithoutUserInput
@@ -463,6 +479,7 @@ export type UserUncheckedCreateInput = {
   version?: number
   archivedAt?: Date | string | null
   archivedBy?: string | null
+  appProfileId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   submissions?: Prisma.SubmissionUncheckedCreateNestedManyWithoutUserInput
@@ -491,6 +508,7 @@ export type UserUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   event?: Prisma.EventUpdateOneRequiredWithoutUsersNestedInput
   group?: Prisma.GroupUpdateOneWithoutUsersNestedInput
+  appProfile?: Prisma.PersonUpdateOneWithoutAppUserNestedInput
   submissions?: Prisma.SubmissionUpdateManyWithoutUserNestedInput
   assets?: Prisma.AssetUpdateManyWithoutOwnerNestedInput
   anonymousIds?: Prisma.EventAnonymousIdUpdateManyWithoutUserNestedInput
@@ -515,6 +533,7 @@ export type UserUncheckedUpdateInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submissions?: Prisma.SubmissionUncheckedUpdateManyWithoutUserNestedInput
@@ -541,6 +560,7 @@ export type UserCreateManyInput = {
   version?: number
   archivedAt?: Date | string | null
   archivedBy?: string | null
+  appProfileId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -577,8 +597,14 @@ export type UserUncheckedUpdateManyInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type UserNullableScalarRelationFilter = {
+  is?: Prisma.UserWhereInput | null
+  isNot?: Prisma.UserWhereInput | null
 }
 
 export type UserListRelationFilter = {
@@ -589,11 +615,6 @@ export type UserListRelationFilter = {
 
 export type UserOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
-}
-
-export type UserNullableScalarRelationFilter = {
-  is?: Prisma.UserWhereInput | null
-  isNot?: Prisma.UserWhereInput | null
 }
 
 export type UserEventIdIssuerExternalSubjectCompoundUniqueInput = {
@@ -622,6 +643,7 @@ export type UserCountOrderByAggregateInput = {
   version?: Prisma.SortOrder
   archivedAt?: Prisma.SortOrder
   archivedBy?: Prisma.SortOrder
+  appProfileId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -645,6 +667,7 @@ export type UserMaxOrderByAggregateInput = {
   version?: Prisma.SortOrder
   archivedAt?: Prisma.SortOrder
   archivedBy?: Prisma.SortOrder
+  appProfileId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -664,6 +687,7 @@ export type UserMinOrderByAggregateInput = {
   version?: Prisma.SortOrder
   archivedAt?: Prisma.SortOrder
   archivedBy?: Prisma.SortOrder
+  appProfileId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -675,6 +699,38 @@ export type UserSumOrderByAggregateInput = {
 export type UserScalarRelationFilter = {
   is?: Prisma.UserWhereInput
   isNot?: Prisma.UserWhereInput
+}
+
+export type UserCreateNestedOneWithoutAppProfileInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAppProfileInput, Prisma.UserUncheckedCreateWithoutAppProfileInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAppProfileInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUncheckedCreateNestedOneWithoutAppProfileInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAppProfileInput, Prisma.UserUncheckedCreateWithoutAppProfileInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAppProfileInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutAppProfileNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAppProfileInput, Prisma.UserUncheckedCreateWithoutAppProfileInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAppProfileInput
+  upsert?: Prisma.UserUpsertWithoutAppProfileInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAppProfileInput, Prisma.UserUpdateWithoutAppProfileInput>, Prisma.UserUncheckedUpdateWithoutAppProfileInput>
+}
+
+export type UserUncheckedUpdateOneWithoutAppProfileNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAppProfileInput, Prisma.UserUncheckedCreateWithoutAppProfileInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAppProfileInput
+  upsert?: Prisma.UserUpsertWithoutAppProfileInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAppProfileInput, Prisma.UserUpdateWithoutAppProfileInput>, Prisma.UserUncheckedUpdateWithoutAppProfileInput>
 }
 
 export type UserCreateNestedManyWithoutEventInput = {
@@ -871,6 +927,126 @@ export type UserUpdateOneRequiredWithoutIdempotencyNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutIdempotencyInput, Prisma.UserUpdateWithoutIdempotencyInput>, Prisma.UserUncheckedUpdateWithoutIdempotencyInput>
 }
 
+export type UserCreateWithoutAppProfileInput = {
+  id?: string
+  issuer: string
+  externalSubject: string
+  email: string
+  displayName: string
+  displayNameSortKey: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  lastLoginAt?: Date | string | null
+  version?: number
+  archivedAt?: Date | string | null
+  archivedBy?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  event: Prisma.EventCreateNestedOneWithoutUsersInput
+  group?: Prisma.GroupCreateNestedOneWithoutUsersInput
+  submissions?: Prisma.SubmissionCreateNestedManyWithoutUserInput
+  assets?: Prisma.AssetCreateNestedManyWithoutOwnerInput
+  anonymousIds?: Prisma.EventAnonymousIdCreateNestedManyWithoutUserInput
+  artworkPublicIds?: Prisma.ArtworkPublicIdCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AdminAuditLogCreateNestedManyWithoutActorInput
+  settingsUpdates?: Prisma.EventSettingsCreateNestedManyWithoutUpdaterInput
+  idempotency?: Prisma.IdempotencyRecordCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutAppProfileInput = {
+  id?: string
+  eventId: string
+  issuer: string
+  externalSubject: string
+  email: string
+  displayName: string
+  displayNameSortKey: string
+  role?: $Enums.UserRole
+  groupId?: string | null
+  status?: $Enums.UserStatus
+  lastLoginAt?: Date | string | null
+  version?: number
+  archivedAt?: Date | string | null
+  archivedBy?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  submissions?: Prisma.SubmissionUncheckedCreateNestedManyWithoutUserInput
+  assets?: Prisma.AssetUncheckedCreateNestedManyWithoutOwnerInput
+  anonymousIds?: Prisma.EventAnonymousIdUncheckedCreateNestedManyWithoutUserInput
+  artworkPublicIds?: Prisma.ArtworkPublicIdUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AdminAuditLogUncheckedCreateNestedManyWithoutActorInput
+  settingsUpdates?: Prisma.EventSettingsUncheckedCreateNestedManyWithoutUpdaterInput
+  idempotency?: Prisma.IdempotencyRecordUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutAppProfileInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAppProfileInput, Prisma.UserUncheckedCreateWithoutAppProfileInput>
+}
+
+export type UserUpsertWithoutAppProfileInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAppProfileInput, Prisma.UserUncheckedUpdateWithoutAppProfileInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAppProfileInput, Prisma.UserUncheckedCreateWithoutAppProfileInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAppProfileInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAppProfileInput, Prisma.UserUncheckedUpdateWithoutAppProfileInput>
+}
+
+export type UserUpdateWithoutAppProfileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  issuer?: Prisma.StringFieldUpdateOperationsInput | string
+  externalSubject?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  displayNameSortKey?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  event?: Prisma.EventUpdateOneRequiredWithoutUsersNestedInput
+  group?: Prisma.GroupUpdateOneWithoutUsersNestedInput
+  submissions?: Prisma.SubmissionUpdateManyWithoutUserNestedInput
+  assets?: Prisma.AssetUpdateManyWithoutOwnerNestedInput
+  anonymousIds?: Prisma.EventAnonymousIdUpdateManyWithoutUserNestedInput
+  artworkPublicIds?: Prisma.ArtworkPublicIdUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AdminAuditLogUpdateManyWithoutActorNestedInput
+  settingsUpdates?: Prisma.EventSettingsUpdateManyWithoutUpdaterNestedInput
+  idempotency?: Prisma.IdempotencyRecordUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAppProfileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  eventId?: Prisma.StringFieldUpdateOperationsInput | string
+  issuer?: Prisma.StringFieldUpdateOperationsInput | string
+  externalSubject?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  displayNameSortKey?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  groupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  submissions?: Prisma.SubmissionUncheckedUpdateManyWithoutUserNestedInput
+  assets?: Prisma.AssetUncheckedUpdateManyWithoutOwnerNestedInput
+  anonymousIds?: Prisma.EventAnonymousIdUncheckedUpdateManyWithoutUserNestedInput
+  artworkPublicIds?: Prisma.ArtworkPublicIdUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AdminAuditLogUncheckedUpdateManyWithoutActorNestedInput
+  settingsUpdates?: Prisma.EventSettingsUncheckedUpdateManyWithoutUpdaterNestedInput
+  idempotency?: Prisma.IdempotencyRecordUncheckedUpdateManyWithoutUserNestedInput
+}
+
 export type UserCreateWithoutEventInput = {
   id?: string
   issuer: string
@@ -887,6 +1063,7 @@ export type UserCreateWithoutEventInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   group?: Prisma.GroupCreateNestedOneWithoutUsersInput
+  appProfile?: Prisma.PersonCreateNestedOneWithoutAppUserInput
   submissions?: Prisma.SubmissionCreateNestedManyWithoutUserInput
   assets?: Prisma.AssetCreateNestedManyWithoutOwnerInput
   anonymousIds?: Prisma.EventAnonymousIdCreateNestedManyWithoutUserInput
@@ -910,6 +1087,7 @@ export type UserUncheckedCreateWithoutEventInput = {
   version?: number
   archivedAt?: Date | string | null
   archivedBy?: string | null
+  appProfileId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   submissions?: Prisma.SubmissionUncheckedCreateNestedManyWithoutUserInput
@@ -965,6 +1143,7 @@ export type UserScalarWhereInput = {
   version?: Prisma.IntFilter<"User"> | number
   archivedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   archivedBy?: Prisma.StringNullableFilter<"User"> | string | null
+  appProfileId?: Prisma.StringNullableFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
 }
@@ -986,6 +1165,7 @@ export type UserCreateWithoutSettingsUpdatesInput = {
   updatedAt?: Date | string
   event: Prisma.EventCreateNestedOneWithoutUsersInput
   group?: Prisma.GroupCreateNestedOneWithoutUsersInput
+  appProfile?: Prisma.PersonCreateNestedOneWithoutAppUserInput
   submissions?: Prisma.SubmissionCreateNestedManyWithoutUserInput
   assets?: Prisma.AssetCreateNestedManyWithoutOwnerInput
   anonymousIds?: Prisma.EventAnonymousIdCreateNestedManyWithoutUserInput
@@ -1009,6 +1189,7 @@ export type UserUncheckedCreateWithoutSettingsUpdatesInput = {
   version?: number
   archivedAt?: Date | string | null
   archivedBy?: string | null
+  appProfileId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   submissions?: Prisma.SubmissionUncheckedCreateNestedManyWithoutUserInput
@@ -1052,6 +1233,7 @@ export type UserUpdateWithoutSettingsUpdatesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   event?: Prisma.EventUpdateOneRequiredWithoutUsersNestedInput
   group?: Prisma.GroupUpdateOneWithoutUsersNestedInput
+  appProfile?: Prisma.PersonUpdateOneWithoutAppUserNestedInput
   submissions?: Prisma.SubmissionUpdateManyWithoutUserNestedInput
   assets?: Prisma.AssetUpdateManyWithoutOwnerNestedInput
   anonymousIds?: Prisma.EventAnonymousIdUpdateManyWithoutUserNestedInput
@@ -1075,6 +1257,7 @@ export type UserUncheckedUpdateWithoutSettingsUpdatesInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submissions?: Prisma.SubmissionUncheckedUpdateManyWithoutUserNestedInput
@@ -1101,6 +1284,7 @@ export type UserCreateWithoutGroupInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   event: Prisma.EventCreateNestedOneWithoutUsersInput
+  appProfile?: Prisma.PersonCreateNestedOneWithoutAppUserInput
   submissions?: Prisma.SubmissionCreateNestedManyWithoutUserInput
   assets?: Prisma.AssetCreateNestedManyWithoutOwnerInput
   anonymousIds?: Prisma.EventAnonymousIdCreateNestedManyWithoutUserInput
@@ -1123,6 +1307,7 @@ export type UserUncheckedCreateWithoutGroupInput = {
   version?: number
   archivedAt?: Date | string | null
   archivedBy?: string | null
+  appProfileId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   submissions?: Prisma.SubmissionUncheckedCreateNestedManyWithoutUserInput
@@ -1177,6 +1362,7 @@ export type UserCreateWithoutSubmissionsInput = {
   updatedAt?: Date | string
   event: Prisma.EventCreateNestedOneWithoutUsersInput
   group?: Prisma.GroupCreateNestedOneWithoutUsersInput
+  appProfile?: Prisma.PersonCreateNestedOneWithoutAppUserInput
   assets?: Prisma.AssetCreateNestedManyWithoutOwnerInput
   anonymousIds?: Prisma.EventAnonymousIdCreateNestedManyWithoutUserInput
   artworkPublicIds?: Prisma.ArtworkPublicIdCreateNestedManyWithoutUserInput
@@ -1200,6 +1386,7 @@ export type UserUncheckedCreateWithoutSubmissionsInput = {
   version?: number
   archivedAt?: Date | string | null
   archivedBy?: string | null
+  appProfileId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   assets?: Prisma.AssetUncheckedCreateNestedManyWithoutOwnerInput
@@ -1243,6 +1430,7 @@ export type UserUpdateWithoutSubmissionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   event?: Prisma.EventUpdateOneRequiredWithoutUsersNestedInput
   group?: Prisma.GroupUpdateOneWithoutUsersNestedInput
+  appProfile?: Prisma.PersonUpdateOneWithoutAppUserNestedInput
   assets?: Prisma.AssetUpdateManyWithoutOwnerNestedInput
   anonymousIds?: Prisma.EventAnonymousIdUpdateManyWithoutUserNestedInput
   artworkPublicIds?: Prisma.ArtworkPublicIdUpdateManyWithoutUserNestedInput
@@ -1266,6 +1454,7 @@ export type UserUncheckedUpdateWithoutSubmissionsInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assets?: Prisma.AssetUncheckedUpdateManyWithoutOwnerNestedInput
@@ -1293,6 +1482,7 @@ export type UserCreateWithoutAssetsInput = {
   updatedAt?: Date | string
   event: Prisma.EventCreateNestedOneWithoutUsersInput
   group?: Prisma.GroupCreateNestedOneWithoutUsersInput
+  appProfile?: Prisma.PersonCreateNestedOneWithoutAppUserInput
   submissions?: Prisma.SubmissionCreateNestedManyWithoutUserInput
   anonymousIds?: Prisma.EventAnonymousIdCreateNestedManyWithoutUserInput
   artworkPublicIds?: Prisma.ArtworkPublicIdCreateNestedManyWithoutUserInput
@@ -1316,6 +1506,7 @@ export type UserUncheckedCreateWithoutAssetsInput = {
   version?: number
   archivedAt?: Date | string | null
   archivedBy?: string | null
+  appProfileId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   submissions?: Prisma.SubmissionUncheckedCreateNestedManyWithoutUserInput
@@ -1359,6 +1550,7 @@ export type UserUpdateWithoutAssetsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   event?: Prisma.EventUpdateOneRequiredWithoutUsersNestedInput
   group?: Prisma.GroupUpdateOneWithoutUsersNestedInput
+  appProfile?: Prisma.PersonUpdateOneWithoutAppUserNestedInput
   submissions?: Prisma.SubmissionUpdateManyWithoutUserNestedInput
   anonymousIds?: Prisma.EventAnonymousIdUpdateManyWithoutUserNestedInput
   artworkPublicIds?: Prisma.ArtworkPublicIdUpdateManyWithoutUserNestedInput
@@ -1382,6 +1574,7 @@ export type UserUncheckedUpdateWithoutAssetsInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submissions?: Prisma.SubmissionUncheckedUpdateManyWithoutUserNestedInput
@@ -1409,6 +1602,7 @@ export type UserCreateWithoutAnonymousIdsInput = {
   updatedAt?: Date | string
   event: Prisma.EventCreateNestedOneWithoutUsersInput
   group?: Prisma.GroupCreateNestedOneWithoutUsersInput
+  appProfile?: Prisma.PersonCreateNestedOneWithoutAppUserInput
   submissions?: Prisma.SubmissionCreateNestedManyWithoutUserInput
   assets?: Prisma.AssetCreateNestedManyWithoutOwnerInput
   artworkPublicIds?: Prisma.ArtworkPublicIdCreateNestedManyWithoutUserInput
@@ -1432,6 +1626,7 @@ export type UserUncheckedCreateWithoutAnonymousIdsInput = {
   version?: number
   archivedAt?: Date | string | null
   archivedBy?: string | null
+  appProfileId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   submissions?: Prisma.SubmissionUncheckedCreateNestedManyWithoutUserInput
@@ -1475,6 +1670,7 @@ export type UserUpdateWithoutAnonymousIdsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   event?: Prisma.EventUpdateOneRequiredWithoutUsersNestedInput
   group?: Prisma.GroupUpdateOneWithoutUsersNestedInput
+  appProfile?: Prisma.PersonUpdateOneWithoutAppUserNestedInput
   submissions?: Prisma.SubmissionUpdateManyWithoutUserNestedInput
   assets?: Prisma.AssetUpdateManyWithoutOwnerNestedInput
   artworkPublicIds?: Prisma.ArtworkPublicIdUpdateManyWithoutUserNestedInput
@@ -1498,6 +1694,7 @@ export type UserUncheckedUpdateWithoutAnonymousIdsInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submissions?: Prisma.SubmissionUncheckedUpdateManyWithoutUserNestedInput
@@ -1525,6 +1722,7 @@ export type UserCreateWithoutArtworkPublicIdsInput = {
   updatedAt?: Date | string
   event: Prisma.EventCreateNestedOneWithoutUsersInput
   group?: Prisma.GroupCreateNestedOneWithoutUsersInput
+  appProfile?: Prisma.PersonCreateNestedOneWithoutAppUserInput
   submissions?: Prisma.SubmissionCreateNestedManyWithoutUserInput
   assets?: Prisma.AssetCreateNestedManyWithoutOwnerInput
   anonymousIds?: Prisma.EventAnonymousIdCreateNestedManyWithoutUserInput
@@ -1548,6 +1746,7 @@ export type UserUncheckedCreateWithoutArtworkPublicIdsInput = {
   version?: number
   archivedAt?: Date | string | null
   archivedBy?: string | null
+  appProfileId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   submissions?: Prisma.SubmissionUncheckedCreateNestedManyWithoutUserInput
@@ -1591,6 +1790,7 @@ export type UserUpdateWithoutArtworkPublicIdsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   event?: Prisma.EventUpdateOneRequiredWithoutUsersNestedInput
   group?: Prisma.GroupUpdateOneWithoutUsersNestedInput
+  appProfile?: Prisma.PersonUpdateOneWithoutAppUserNestedInput
   submissions?: Prisma.SubmissionUpdateManyWithoutUserNestedInput
   assets?: Prisma.AssetUpdateManyWithoutOwnerNestedInput
   anonymousIds?: Prisma.EventAnonymousIdUpdateManyWithoutUserNestedInput
@@ -1614,6 +1814,7 @@ export type UserUncheckedUpdateWithoutArtworkPublicIdsInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submissions?: Prisma.SubmissionUncheckedUpdateManyWithoutUserNestedInput
@@ -1641,6 +1842,7 @@ export type UserCreateWithoutAuditLogsInput = {
   updatedAt?: Date | string
   event: Prisma.EventCreateNestedOneWithoutUsersInput
   group?: Prisma.GroupCreateNestedOneWithoutUsersInput
+  appProfile?: Prisma.PersonCreateNestedOneWithoutAppUserInput
   submissions?: Prisma.SubmissionCreateNestedManyWithoutUserInput
   assets?: Prisma.AssetCreateNestedManyWithoutOwnerInput
   anonymousIds?: Prisma.EventAnonymousIdCreateNestedManyWithoutUserInput
@@ -1664,6 +1866,7 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   version?: number
   archivedAt?: Date | string | null
   archivedBy?: string | null
+  appProfileId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   submissions?: Prisma.SubmissionUncheckedCreateNestedManyWithoutUserInput
@@ -1707,6 +1910,7 @@ export type UserUpdateWithoutAuditLogsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   event?: Prisma.EventUpdateOneRequiredWithoutUsersNestedInput
   group?: Prisma.GroupUpdateOneWithoutUsersNestedInput
+  appProfile?: Prisma.PersonUpdateOneWithoutAppUserNestedInput
   submissions?: Prisma.SubmissionUpdateManyWithoutUserNestedInput
   assets?: Prisma.AssetUpdateManyWithoutOwnerNestedInput
   anonymousIds?: Prisma.EventAnonymousIdUpdateManyWithoutUserNestedInput
@@ -1730,6 +1934,7 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submissions?: Prisma.SubmissionUncheckedUpdateManyWithoutUserNestedInput
@@ -1757,6 +1962,7 @@ export type UserCreateWithoutIdempotencyInput = {
   updatedAt?: Date | string
   event: Prisma.EventCreateNestedOneWithoutUsersInput
   group?: Prisma.GroupCreateNestedOneWithoutUsersInput
+  appProfile?: Prisma.PersonCreateNestedOneWithoutAppUserInput
   submissions?: Prisma.SubmissionCreateNestedManyWithoutUserInput
   assets?: Prisma.AssetCreateNestedManyWithoutOwnerInput
   anonymousIds?: Prisma.EventAnonymousIdCreateNestedManyWithoutUserInput
@@ -1780,6 +1986,7 @@ export type UserUncheckedCreateWithoutIdempotencyInput = {
   version?: number
   archivedAt?: Date | string | null
   archivedBy?: string | null
+  appProfileId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   submissions?: Prisma.SubmissionUncheckedCreateNestedManyWithoutUserInput
@@ -1823,6 +2030,7 @@ export type UserUpdateWithoutIdempotencyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   event?: Prisma.EventUpdateOneRequiredWithoutUsersNestedInput
   group?: Prisma.GroupUpdateOneWithoutUsersNestedInput
+  appProfile?: Prisma.PersonUpdateOneWithoutAppUserNestedInput
   submissions?: Prisma.SubmissionUpdateManyWithoutUserNestedInput
   assets?: Prisma.AssetUpdateManyWithoutOwnerNestedInput
   anonymousIds?: Prisma.EventAnonymousIdUpdateManyWithoutUserNestedInput
@@ -1846,6 +2054,7 @@ export type UserUncheckedUpdateWithoutIdempotencyInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submissions?: Prisma.SubmissionUncheckedUpdateManyWithoutUserNestedInput
@@ -1870,6 +2079,7 @@ export type UserCreateManyEventInput = {
   version?: number
   archivedAt?: Date | string | null
   archivedBy?: string | null
+  appProfileId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1890,6 +2100,7 @@ export type UserUpdateWithoutEventInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   group?: Prisma.GroupUpdateOneWithoutUsersNestedInput
+  appProfile?: Prisma.PersonUpdateOneWithoutAppUserNestedInput
   submissions?: Prisma.SubmissionUpdateManyWithoutUserNestedInput
   assets?: Prisma.AssetUpdateManyWithoutOwnerNestedInput
   anonymousIds?: Prisma.EventAnonymousIdUpdateManyWithoutUserNestedInput
@@ -1913,6 +2124,7 @@ export type UserUncheckedUpdateWithoutEventInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submissions?: Prisma.SubmissionUncheckedUpdateManyWithoutUserNestedInput
@@ -1938,6 +2150,7 @@ export type UserUncheckedUpdateManyWithoutEventInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1955,6 +2168,7 @@ export type UserCreateManyGroupInput = {
   version?: number
   archivedAt?: Date | string | null
   archivedBy?: string | null
+  appProfileId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1975,6 +2189,7 @@ export type UserUpdateWithoutGroupInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   event?: Prisma.EventUpdateOneRequiredWithoutUsersNestedInput
+  appProfile?: Prisma.PersonUpdateOneWithoutAppUserNestedInput
   submissions?: Prisma.SubmissionUpdateManyWithoutUserNestedInput
   assets?: Prisma.AssetUpdateManyWithoutOwnerNestedInput
   anonymousIds?: Prisma.EventAnonymousIdUpdateManyWithoutUserNestedInput
@@ -1997,6 +2212,7 @@ export type UserUncheckedUpdateWithoutGroupInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submissions?: Prisma.SubmissionUncheckedUpdateManyWithoutUserNestedInput
@@ -2021,6 +2237,7 @@ export type UserUncheckedUpdateManyWithoutGroupInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archivedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -2125,10 +2342,12 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   version?: boolean
   archivedAt?: boolean
   archivedBy?: boolean
+  appProfileId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   event?: boolean | Prisma.EventDefaultArgs<ExtArgs>
   group?: boolean | Prisma.User$groupArgs<ExtArgs>
+  appProfile?: boolean | Prisma.User$appProfileArgs<ExtArgs>
   submissions?: boolean | Prisma.User$submissionsArgs<ExtArgs>
   assets?: boolean | Prisma.User$assetsArgs<ExtArgs>
   anonymousIds?: boolean | Prisma.User$anonymousIdsArgs<ExtArgs>
@@ -2154,10 +2373,12 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   version?: boolean
   archivedAt?: boolean
   archivedBy?: boolean
+  appProfileId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   event?: boolean | Prisma.EventDefaultArgs<ExtArgs>
   group?: boolean | Prisma.User$groupArgs<ExtArgs>
+  appProfile?: boolean | Prisma.User$appProfileArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -2175,10 +2396,12 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   version?: boolean
   archivedAt?: boolean
   archivedBy?: boolean
+  appProfileId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   event?: boolean | Prisma.EventDefaultArgs<ExtArgs>
   group?: boolean | Prisma.User$groupArgs<ExtArgs>
+  appProfile?: boolean | Prisma.User$appProfileArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectScalar = {
@@ -2196,14 +2419,16 @@ export type UserSelectScalar = {
   version?: boolean
   archivedAt?: boolean
   archivedBy?: boolean
+  appProfileId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "eventId" | "issuer" | "externalSubject" | "email" | "displayName" | "displayNameSortKey" | "role" | "groupId" | "status" | "lastLoginAt" | "version" | "archivedAt" | "archivedBy" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "eventId" | "issuer" | "externalSubject" | "email" | "displayName" | "displayNameSortKey" | "role" | "groupId" | "status" | "lastLoginAt" | "version" | "archivedAt" | "archivedBy" | "appProfileId" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   event?: boolean | Prisma.EventDefaultArgs<ExtArgs>
   group?: boolean | Prisma.User$groupArgs<ExtArgs>
+  appProfile?: boolean | Prisma.User$appProfileArgs<ExtArgs>
   submissions?: boolean | Prisma.User$submissionsArgs<ExtArgs>
   assets?: boolean | Prisma.User$assetsArgs<ExtArgs>
   anonymousIds?: boolean | Prisma.User$anonymousIdsArgs<ExtArgs>
@@ -2216,10 +2441,12 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   event?: boolean | Prisma.EventDefaultArgs<ExtArgs>
   group?: boolean | Prisma.User$groupArgs<ExtArgs>
+  appProfile?: boolean | Prisma.User$appProfileArgs<ExtArgs>
 }
 export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   event?: boolean | Prisma.EventDefaultArgs<ExtArgs>
   group?: boolean | Prisma.User$groupArgs<ExtArgs>
+  appProfile?: boolean | Prisma.User$appProfileArgs<ExtArgs>
 }
 
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2227,6 +2454,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   objects: {
     event: Prisma.$EventPayload<ExtArgs>
     group: Prisma.$GroupPayload<ExtArgs> | null
+    appProfile: Prisma.$PersonPayload<ExtArgs> | null
     submissions: Prisma.$SubmissionPayload<ExtArgs>[]
     assets: Prisma.$AssetPayload<ExtArgs>[]
     anonymousIds: Prisma.$EventAnonymousIdPayload<ExtArgs>[]
@@ -2250,6 +2478,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     version: number
     archivedAt: Date | null
     archivedBy: string | null
+    appProfileId: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["user"]>
@@ -2648,6 +2877,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   readonly [Symbol.toStringTag]: "PrismaPromise"
   event<T extends Prisma.EventDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EventDefaultArgs<ExtArgs>>): Prisma.Prisma__EventClient<runtime.Types.Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   group<T extends Prisma.User$groupArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$groupArgs<ExtArgs>>): Prisma.Prisma__GroupClient<runtime.Types.Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  appProfile<T extends Prisma.User$appProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$appProfileArgs<ExtArgs>>): Prisma.Prisma__PersonClient<runtime.Types.Result.GetResult<Prisma.$PersonPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   submissions<T extends Prisma.User$submissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$submissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   assets<T extends Prisma.User$assetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$assetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   anonymousIds<T extends Prisma.User$anonymousIdsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$anonymousIdsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EventAnonymousIdPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2698,6 +2928,7 @@ export interface UserFieldRefs {
   readonly version: Prisma.FieldRef<"User", 'Int'>
   readonly archivedAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly archivedBy: Prisma.FieldRef<"User", 'String'>
+  readonly appProfileId: Prisma.FieldRef<"User", 'String'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
 }
@@ -3112,6 +3343,25 @@ export type User$groupArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    */
   include?: Prisma.GroupInclude<ExtArgs> | null
   where?: Prisma.GroupWhereInput
+}
+
+/**
+ * User.appProfile
+ */
+export type User$appProfileArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Person
+   */
+  select?: Prisma.PersonSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Person
+   */
+  omit?: Prisma.PersonOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PersonInclude<ExtArgs> | null
+  where?: Prisma.PersonWhereInput
 }
 
 /**

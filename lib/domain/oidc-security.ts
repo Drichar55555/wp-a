@@ -53,6 +53,14 @@ export function safeReturnTo(
   return value;
 }
 
+export function urlsHaveSameOrigin(left: string, right: string): boolean {
+  try {
+    return new URL(left).origin === new URL(right).origin;
+  } catch {
+    return false;
+  }
+}
+
 export function randomOidcValue(bytes = 32): string {
   return randomBytes(bytes).toString("base64url");
 }

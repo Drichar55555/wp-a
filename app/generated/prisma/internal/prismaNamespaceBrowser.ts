@@ -196,6 +196,7 @@ export const UserScalarFieldEnum = {
   version: 'version',
   archivedAt: 'archivedAt',
   archivedBy: 'archivedBy',
+  appProfileId: 'appProfileId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

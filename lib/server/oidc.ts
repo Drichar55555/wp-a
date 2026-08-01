@@ -5,6 +5,7 @@ import {
   createPkceChallenge,
   getMissingOidcEnvironment,
   randomOidcValue,
+  urlsHaveSameOrigin,
 } from "@/lib/domain/oidc-security";
 import { requiredSessionSecret } from "@/lib/domain/formal-session-token";
 import { ServiceError } from "./errors";
@@ -40,6 +41,7 @@ export interface ProvisionedOidcUser {
   eventId: string;
   role: V11UserRole;
   status: "ACTIVE" | "ARCHIVED";
+  appProfileId: string | null;
 }
 
 const REQUIRED_OIDC_ENV = {
@@ -105,6 +107,14 @@ export function readOidcConfig(
   }
   if (!config.scopes.split(/\s+/).includes("openid")) {
     throw new ServiceError("OIDC_NOT_CONFIGURED", "OIDC scopes 缺少 openid", 503);
+  }
+  if (!urlsHaveSameOrigin(config.issuer, config.jwksUri)) {
+    throw new ServiceError(
+      "OIDC_NOT_CONFIGURED",
+      "OIDC JWKS 必须与签发者同源",
+      503,
+      { field: "OIDC_JWKS_URI" },
+    );
   }
   if (!/^(?:(?:RS|PS|ES)(?:256|384|512)|EdDSA)$/.test(config.idTokenAlg)) {
     throw new ServiceError(
@@ -327,7 +337,7 @@ export async function findProvisionedOidcUser(
         externalSubject: subject,
       },
     },
-    select: { id: true, eventId: true, role: true, status: true },
+    select: { id: true, eventId: true, role: true, status: true, appProfileId: true },
   });
   if (!user) {
     throw new ServiceError("ACCOUNT_NOT_PROVISIONED", "账号未预置", 403);

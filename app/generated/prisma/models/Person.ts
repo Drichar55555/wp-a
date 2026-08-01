@@ -294,6 +294,7 @@ export type PersonWhereInput = {
   favoritesGiven?: Prisma.FavoriteListRelationFilter
   favoritesReceived?: Prisma.FavoriteListRelationFilter
   location?: Prisma.XOR<Prisma.LocationCardNullableScalarRelationFilter, Prisma.LocationCardWhereInput> | null
+  appUser?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }
 
 export type PersonOrderByWithRelationInput = {
@@ -320,6 +321,7 @@ export type PersonOrderByWithRelationInput = {
   favoritesGiven?: Prisma.FavoriteOrderByRelationAggregateInput
   favoritesReceived?: Prisma.FavoriteOrderByRelationAggregateInput
   location?: Prisma.LocationCardOrderByWithRelationInput
+  appUser?: Prisma.UserOrderByWithRelationInput
 }
 
 export type PersonWhereUniqueInput = Prisma.AtLeast<{
@@ -349,6 +351,7 @@ export type PersonWhereUniqueInput = Prisma.AtLeast<{
   favoritesGiven?: Prisma.FavoriteListRelationFilter
   favoritesReceived?: Prisma.FavoriteListRelationFilter
   location?: Prisma.XOR<Prisma.LocationCardNullableScalarRelationFilter, Prisma.LocationCardWhereInput> | null
+  appUser?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }, "id" | "code" | "editToken" | "username">
 
 export type PersonOrderByWithAggregationInput = {
@@ -425,6 +428,7 @@ export type PersonCreateInput = {
   favoritesGiven?: Prisma.FavoriteCreateNestedManyWithoutFavoriterInput
   favoritesReceived?: Prisma.FavoriteCreateNestedManyWithoutFavoriteeInput
   location?: Prisma.LocationCardCreateNestedOneWithoutPersonInput
+  appUser?: Prisma.UserCreateNestedOneWithoutAppProfileInput
 }
 
 export type PersonUncheckedCreateInput = {
@@ -451,6 +455,7 @@ export type PersonUncheckedCreateInput = {
   favoritesGiven?: Prisma.FavoriteUncheckedCreateNestedManyWithoutFavoriterInput
   favoritesReceived?: Prisma.FavoriteUncheckedCreateNestedManyWithoutFavoriteeInput
   location?: Prisma.LocationCardUncheckedCreateNestedOneWithoutPersonInput
+  appUser?: Prisma.UserUncheckedCreateNestedOneWithoutAppProfileInput
 }
 
 export type PersonUpdateInput = {
@@ -477,6 +482,7 @@ export type PersonUpdateInput = {
   favoritesGiven?: Prisma.FavoriteUpdateManyWithoutFavoriterNestedInput
   favoritesReceived?: Prisma.FavoriteUpdateManyWithoutFavoriteeNestedInput
   location?: Prisma.LocationCardUpdateOneWithoutPersonNestedInput
+  appUser?: Prisma.UserUpdateOneWithoutAppProfileNestedInput
 }
 
 export type PersonUncheckedUpdateInput = {
@@ -503,6 +509,7 @@ export type PersonUncheckedUpdateInput = {
   favoritesGiven?: Prisma.FavoriteUncheckedUpdateManyWithoutFavoriterNestedInput
   favoritesReceived?: Prisma.FavoriteUncheckedUpdateManyWithoutFavoriteeNestedInput
   location?: Prisma.LocationCardUncheckedUpdateOneWithoutPersonNestedInput
+  appUser?: Prisma.UserUncheckedUpdateOneWithoutAppProfileNestedInput
 }
 
 export type PersonCreateManyInput = {
@@ -640,6 +647,11 @@ export type PersonScalarRelationFilter = {
   isNot?: Prisma.PersonWhereInput
 }
 
+export type PersonNullableScalarRelationFilter = {
+  is?: Prisma.PersonWhereInput | null
+  isNot?: Prisma.PersonWhereInput | null
+}
+
 export type StringFieldUpdateOperationsInput = {
   set?: string
 }
@@ -716,6 +728,22 @@ export type PersonUpdateOneRequiredWithoutFavoritesReceivedNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PersonUpdateToOneWithWhereWithoutFavoritesReceivedInput, Prisma.PersonUpdateWithoutFavoritesReceivedInput>, Prisma.PersonUncheckedUpdateWithoutFavoritesReceivedInput>
 }
 
+export type PersonCreateNestedOneWithoutAppUserInput = {
+  create?: Prisma.XOR<Prisma.PersonCreateWithoutAppUserInput, Prisma.PersonUncheckedCreateWithoutAppUserInput>
+  connectOrCreate?: Prisma.PersonCreateOrConnectWithoutAppUserInput
+  connect?: Prisma.PersonWhereUniqueInput
+}
+
+export type PersonUpdateOneWithoutAppUserNestedInput = {
+  create?: Prisma.XOR<Prisma.PersonCreateWithoutAppUserInput, Prisma.PersonUncheckedCreateWithoutAppUserInput>
+  connectOrCreate?: Prisma.PersonCreateOrConnectWithoutAppUserInput
+  upsert?: Prisma.PersonUpsertWithoutAppUserInput
+  disconnect?: Prisma.PersonWhereInput | boolean
+  delete?: Prisma.PersonWhereInput | boolean
+  connect?: Prisma.PersonWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PersonUpdateToOneWithWhereWithoutAppUserInput, Prisma.PersonUpdateWithoutAppUserInput>, Prisma.PersonUncheckedUpdateWithoutAppUserInput>
+}
+
 export type PersonCreateWithoutImagesInput = {
   id?: string
   code: string
@@ -739,6 +767,7 @@ export type PersonCreateWithoutImagesInput = {
   favoritesGiven?: Prisma.FavoriteCreateNestedManyWithoutFavoriterInput
   favoritesReceived?: Prisma.FavoriteCreateNestedManyWithoutFavoriteeInput
   location?: Prisma.LocationCardCreateNestedOneWithoutPersonInput
+  appUser?: Prisma.UserCreateNestedOneWithoutAppProfileInput
 }
 
 export type PersonUncheckedCreateWithoutImagesInput = {
@@ -764,6 +793,7 @@ export type PersonUncheckedCreateWithoutImagesInput = {
   favoritesGiven?: Prisma.FavoriteUncheckedCreateNestedManyWithoutFavoriterInput
   favoritesReceived?: Prisma.FavoriteUncheckedCreateNestedManyWithoutFavoriteeInput
   location?: Prisma.LocationCardUncheckedCreateNestedOneWithoutPersonInput
+  appUser?: Prisma.UserUncheckedCreateNestedOneWithoutAppProfileInput
 }
 
 export type PersonCreateOrConnectWithoutImagesInput = {
@@ -805,6 +835,7 @@ export type PersonUpdateWithoutImagesInput = {
   favoritesGiven?: Prisma.FavoriteUpdateManyWithoutFavoriterNestedInput
   favoritesReceived?: Prisma.FavoriteUpdateManyWithoutFavoriteeNestedInput
   location?: Prisma.LocationCardUpdateOneWithoutPersonNestedInput
+  appUser?: Prisma.UserUpdateOneWithoutAppProfileNestedInput
 }
 
 export type PersonUncheckedUpdateWithoutImagesInput = {
@@ -830,6 +861,7 @@ export type PersonUncheckedUpdateWithoutImagesInput = {
   favoritesGiven?: Prisma.FavoriteUncheckedUpdateManyWithoutFavoriterNestedInput
   favoritesReceived?: Prisma.FavoriteUncheckedUpdateManyWithoutFavoriteeNestedInput
   location?: Prisma.LocationCardUncheckedUpdateOneWithoutPersonNestedInput
+  appUser?: Prisma.UserUncheckedUpdateOneWithoutAppProfileNestedInput
 }
 
 export type PersonCreateWithoutLocationInput = {
@@ -855,6 +887,7 @@ export type PersonCreateWithoutLocationInput = {
   images?: Prisma.ImageCreateNestedManyWithoutPersonInput
   favoritesGiven?: Prisma.FavoriteCreateNestedManyWithoutFavoriterInput
   favoritesReceived?: Prisma.FavoriteCreateNestedManyWithoutFavoriteeInput
+  appUser?: Prisma.UserCreateNestedOneWithoutAppProfileInput
 }
 
 export type PersonUncheckedCreateWithoutLocationInput = {
@@ -880,6 +913,7 @@ export type PersonUncheckedCreateWithoutLocationInput = {
   images?: Prisma.ImageUncheckedCreateNestedManyWithoutPersonInput
   favoritesGiven?: Prisma.FavoriteUncheckedCreateNestedManyWithoutFavoriterInput
   favoritesReceived?: Prisma.FavoriteUncheckedCreateNestedManyWithoutFavoriteeInput
+  appUser?: Prisma.UserUncheckedCreateNestedOneWithoutAppProfileInput
 }
 
 export type PersonCreateOrConnectWithoutLocationInput = {
@@ -921,6 +955,7 @@ export type PersonUpdateWithoutLocationInput = {
   images?: Prisma.ImageUpdateManyWithoutPersonNestedInput
   favoritesGiven?: Prisma.FavoriteUpdateManyWithoutFavoriterNestedInput
   favoritesReceived?: Prisma.FavoriteUpdateManyWithoutFavoriteeNestedInput
+  appUser?: Prisma.UserUpdateOneWithoutAppProfileNestedInput
 }
 
 export type PersonUncheckedUpdateWithoutLocationInput = {
@@ -946,6 +981,7 @@ export type PersonUncheckedUpdateWithoutLocationInput = {
   images?: Prisma.ImageUncheckedUpdateManyWithoutPersonNestedInput
   favoritesGiven?: Prisma.FavoriteUncheckedUpdateManyWithoutFavoriterNestedInput
   favoritesReceived?: Prisma.FavoriteUncheckedUpdateManyWithoutFavoriteeNestedInput
+  appUser?: Prisma.UserUncheckedUpdateOneWithoutAppProfileNestedInput
 }
 
 export type PersonCreateWithoutFavoritesGivenInput = {
@@ -971,6 +1007,7 @@ export type PersonCreateWithoutFavoritesGivenInput = {
   images?: Prisma.ImageCreateNestedManyWithoutPersonInput
   favoritesReceived?: Prisma.FavoriteCreateNestedManyWithoutFavoriteeInput
   location?: Prisma.LocationCardCreateNestedOneWithoutPersonInput
+  appUser?: Prisma.UserCreateNestedOneWithoutAppProfileInput
 }
 
 export type PersonUncheckedCreateWithoutFavoritesGivenInput = {
@@ -996,6 +1033,7 @@ export type PersonUncheckedCreateWithoutFavoritesGivenInput = {
   images?: Prisma.ImageUncheckedCreateNestedManyWithoutPersonInput
   favoritesReceived?: Prisma.FavoriteUncheckedCreateNestedManyWithoutFavoriteeInput
   location?: Prisma.LocationCardUncheckedCreateNestedOneWithoutPersonInput
+  appUser?: Prisma.UserUncheckedCreateNestedOneWithoutAppProfileInput
 }
 
 export type PersonCreateOrConnectWithoutFavoritesGivenInput = {
@@ -1026,6 +1064,7 @@ export type PersonCreateWithoutFavoritesReceivedInput = {
   images?: Prisma.ImageCreateNestedManyWithoutPersonInput
   favoritesGiven?: Prisma.FavoriteCreateNestedManyWithoutFavoriterInput
   location?: Prisma.LocationCardCreateNestedOneWithoutPersonInput
+  appUser?: Prisma.UserCreateNestedOneWithoutAppProfileInput
 }
 
 export type PersonUncheckedCreateWithoutFavoritesReceivedInput = {
@@ -1051,6 +1090,7 @@ export type PersonUncheckedCreateWithoutFavoritesReceivedInput = {
   images?: Prisma.ImageUncheckedCreateNestedManyWithoutPersonInput
   favoritesGiven?: Prisma.FavoriteUncheckedCreateNestedManyWithoutFavoriterInput
   location?: Prisma.LocationCardUncheckedCreateNestedOneWithoutPersonInput
+  appUser?: Prisma.UserUncheckedCreateNestedOneWithoutAppProfileInput
 }
 
 export type PersonCreateOrConnectWithoutFavoritesReceivedInput = {
@@ -1092,6 +1132,7 @@ export type PersonUpdateWithoutFavoritesGivenInput = {
   images?: Prisma.ImageUpdateManyWithoutPersonNestedInput
   favoritesReceived?: Prisma.FavoriteUpdateManyWithoutFavoriteeNestedInput
   location?: Prisma.LocationCardUpdateOneWithoutPersonNestedInput
+  appUser?: Prisma.UserUpdateOneWithoutAppProfileNestedInput
 }
 
 export type PersonUncheckedUpdateWithoutFavoritesGivenInput = {
@@ -1117,6 +1158,7 @@ export type PersonUncheckedUpdateWithoutFavoritesGivenInput = {
   images?: Prisma.ImageUncheckedUpdateManyWithoutPersonNestedInput
   favoritesReceived?: Prisma.FavoriteUncheckedUpdateManyWithoutFavoriteeNestedInput
   location?: Prisma.LocationCardUncheckedUpdateOneWithoutPersonNestedInput
+  appUser?: Prisma.UserUncheckedUpdateOneWithoutAppProfileNestedInput
 }
 
 export type PersonUpsertWithoutFavoritesReceivedInput = {
@@ -1153,6 +1195,7 @@ export type PersonUpdateWithoutFavoritesReceivedInput = {
   images?: Prisma.ImageUpdateManyWithoutPersonNestedInput
   favoritesGiven?: Prisma.FavoriteUpdateManyWithoutFavoriterNestedInput
   location?: Prisma.LocationCardUpdateOneWithoutPersonNestedInput
+  appUser?: Prisma.UserUpdateOneWithoutAppProfileNestedInput
 }
 
 export type PersonUncheckedUpdateWithoutFavoritesReceivedInput = {
@@ -1177,6 +1220,127 @@ export type PersonUncheckedUpdateWithoutFavoritesReceivedInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   images?: Prisma.ImageUncheckedUpdateManyWithoutPersonNestedInput
   favoritesGiven?: Prisma.FavoriteUncheckedUpdateManyWithoutFavoriterNestedInput
+  location?: Prisma.LocationCardUncheckedUpdateOneWithoutPersonNestedInput
+  appUser?: Prisma.UserUncheckedUpdateOneWithoutAppProfileNestedInput
+}
+
+export type PersonCreateWithoutAppUserInput = {
+  id?: string
+  code: string
+  editToken: string
+  username: string
+  passwordHash?: string | null
+  englishName?: string | null
+  chineseName?: string | null
+  grade?: string | null
+  bio?: string | null
+  avatarUrl?: string | null
+  role?: string
+  groupName?: string | null
+  day1SubmittedAt?: Date | string | null
+  day3Answers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  day3SubmittedAt?: Date | string | null
+  published?: boolean
+  hidden?: boolean
+  updatedAt?: Date | string
+  createdAt?: Date | string
+  images?: Prisma.ImageCreateNestedManyWithoutPersonInput
+  favoritesGiven?: Prisma.FavoriteCreateNestedManyWithoutFavoriterInput
+  favoritesReceived?: Prisma.FavoriteCreateNestedManyWithoutFavoriteeInput
+  location?: Prisma.LocationCardCreateNestedOneWithoutPersonInput
+}
+
+export type PersonUncheckedCreateWithoutAppUserInput = {
+  id?: string
+  code: string
+  editToken: string
+  username: string
+  passwordHash?: string | null
+  englishName?: string | null
+  chineseName?: string | null
+  grade?: string | null
+  bio?: string | null
+  avatarUrl?: string | null
+  role?: string
+  groupName?: string | null
+  day1SubmittedAt?: Date | string | null
+  day3Answers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  day3SubmittedAt?: Date | string | null
+  published?: boolean
+  hidden?: boolean
+  updatedAt?: Date | string
+  createdAt?: Date | string
+  images?: Prisma.ImageUncheckedCreateNestedManyWithoutPersonInput
+  favoritesGiven?: Prisma.FavoriteUncheckedCreateNestedManyWithoutFavoriterInput
+  favoritesReceived?: Prisma.FavoriteUncheckedCreateNestedManyWithoutFavoriteeInput
+  location?: Prisma.LocationCardUncheckedCreateNestedOneWithoutPersonInput
+}
+
+export type PersonCreateOrConnectWithoutAppUserInput = {
+  where: Prisma.PersonWhereUniqueInput
+  create: Prisma.XOR<Prisma.PersonCreateWithoutAppUserInput, Prisma.PersonUncheckedCreateWithoutAppUserInput>
+}
+
+export type PersonUpsertWithoutAppUserInput = {
+  update: Prisma.XOR<Prisma.PersonUpdateWithoutAppUserInput, Prisma.PersonUncheckedUpdateWithoutAppUserInput>
+  create: Prisma.XOR<Prisma.PersonCreateWithoutAppUserInput, Prisma.PersonUncheckedCreateWithoutAppUserInput>
+  where?: Prisma.PersonWhereInput
+}
+
+export type PersonUpdateToOneWithWhereWithoutAppUserInput = {
+  where?: Prisma.PersonWhereInput
+  data: Prisma.XOR<Prisma.PersonUpdateWithoutAppUserInput, Prisma.PersonUncheckedUpdateWithoutAppUserInput>
+}
+
+export type PersonUpdateWithoutAppUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  editToken?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  englishName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chineseName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  grade?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  groupName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  day1SubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  day3Answers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  day3SubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  published?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  hidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  images?: Prisma.ImageUpdateManyWithoutPersonNestedInput
+  favoritesGiven?: Prisma.FavoriteUpdateManyWithoutFavoriterNestedInput
+  favoritesReceived?: Prisma.FavoriteUpdateManyWithoutFavoriteeNestedInput
+  location?: Prisma.LocationCardUpdateOneWithoutPersonNestedInput
+}
+
+export type PersonUncheckedUpdateWithoutAppUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  editToken?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  englishName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chineseName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  grade?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  groupName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  day1SubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  day3Answers?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  day3SubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  published?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  hidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  images?: Prisma.ImageUncheckedUpdateManyWithoutPersonNestedInput
+  favoritesGiven?: Prisma.FavoriteUncheckedUpdateManyWithoutFavoriterNestedInput
+  favoritesReceived?: Prisma.FavoriteUncheckedUpdateManyWithoutFavoriteeNestedInput
   location?: Prisma.LocationCardUncheckedUpdateOneWithoutPersonNestedInput
 }
 
@@ -1253,6 +1417,7 @@ export type PersonSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   favoritesGiven?: boolean | Prisma.Person$favoritesGivenArgs<ExtArgs>
   favoritesReceived?: boolean | Prisma.Person$favoritesReceivedArgs<ExtArgs>
   location?: boolean | Prisma.Person$locationArgs<ExtArgs>
+  appUser?: boolean | Prisma.Person$appUserArgs<ExtArgs>
   _count?: boolean | Prisma.PersonCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["person"]>
 
@@ -1328,6 +1493,7 @@ export type PersonInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   favoritesGiven?: boolean | Prisma.Person$favoritesGivenArgs<ExtArgs>
   favoritesReceived?: boolean | Prisma.Person$favoritesReceivedArgs<ExtArgs>
   location?: boolean | Prisma.Person$locationArgs<ExtArgs>
+  appUser?: boolean | Prisma.Person$appUserArgs<ExtArgs>
   _count?: boolean | Prisma.PersonCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PersonIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1340,6 +1506,7 @@ export type $PersonPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     favoritesGiven: Prisma.$FavoritePayload<ExtArgs>[]
     favoritesReceived: Prisma.$FavoritePayload<ExtArgs>[]
     location: Prisma.$LocationCardPayload<ExtArgs> | null
+    appUser: Prisma.$UserPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1759,6 +1926,7 @@ export interface Prisma__PersonClient<T, Null = never, ExtArgs extends runtime.T
   favoritesGiven<T extends Prisma.Person$favoritesGivenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Person$favoritesGivenArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FavoritePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   favoritesReceived<T extends Prisma.Person$favoritesReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Person$favoritesReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FavoritePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   location<T extends Prisma.Person$locationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Person$locationArgs<ExtArgs>>): Prisma.Prisma__LocationCardClient<runtime.Types.Result.GetResult<Prisma.$LocationCardPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  appUser<T extends Prisma.Person$appUserArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Person$appUserArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2283,6 +2451,25 @@ export type Person$locationArgs<ExtArgs extends runtime.Types.Extensions.Interna
    */
   include?: Prisma.LocationCardInclude<ExtArgs> | null
   where?: Prisma.LocationCardWhereInput
+}
+
+/**
+ * Person.appUser
+ */
+export type Person$appUserArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
 }
 
 /**

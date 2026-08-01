@@ -41,6 +41,27 @@ test("OIDC matching uses only configured event, issuer and subject", async () =>
   assert.match(oidc, /payload\.nonce !== nonce/);
 });
 
+test("OIDC learner login bridges only an explicitly provisioned app profile", async () => {
+  const schema = await source("../../prisma/schema.prisma");
+  const migration = await source(
+    "../../prisma/migrations/20260801000000_link_oidc_user_to_app_profile/migration.sql",
+  );
+  const callback = await source("../../app/api/v1/auth/oidc/callback/route.ts");
+  const legacyLogout = await source("../../app/api/auth/logout/route.ts");
+  const formalLogout = await source("../../app/api/v1/auth/logout/route.ts");
+
+  assert.match(schema, /appProfileId\s+String\?\s+@unique/);
+  assert.match(migration, /FOREIGN KEY \("appProfileId"\) REFERENCES "Person"\("id"\)/);
+  assert.doesNotMatch(migration, /UPDATE\s+"User"/i);
+  assert.match(callback, /user\.role === "LEARNER" && !user\.appProfileId/);
+  assert.match(callback, /createStudentSession\(user\.appProfileId\)/);
+  assert.match(callback, /response\.cookies\.set\(setStudentCookie\(studentSessionToken\)\)/);
+  for (const logout of [legacyLogout, formalLogout]) {
+    assert.match(logout, /clearStudentCookie/);
+    assert.match(logout, /clearFormalSessionCookie/);
+  }
+});
+
 test("submission writes use serializable transactions, optimistic locks and durable idempotency", async () => {
   const service = await source("../../lib/server/submission.ts");
   const schema = await source("../../prisma/schema.prisma");

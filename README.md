@@ -63,6 +63,8 @@ SESSION_SECRET=         # 学生 session 签名密钥（至少 32 字节，opens
 APP_BASE_URL=           # 如 https://xxx.top，导出链接拼前缀用
 ```
 
+学校 Outlook / Microsoft Entra SSO 与账号密码登录并存。Entra 应用注册、环境变量和显式账号映射步骤见 [docs/12_Outlook_SSO部署.md](docs/12_Outlook_SSO部署.md)。SSO 不会按邮箱或用户名自动绑定已有资料。
+
 ### 安装与运行
 
 ```bash

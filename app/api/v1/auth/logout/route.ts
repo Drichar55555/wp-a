@@ -1,5 +1,8 @@
 import { createRequestId } from "@/lib/contracts";
-import { clearFormalSessionCookie } from "@/lib/server/formal-session";
+import { clearStudentCookie } from "@/lib/auth";
+import {
+  clearFormalSessionCookie,
+} from "@/lib/server/formal-session";
 import { jsonFailure, jsonSuccess } from "@/lib/server/http";
 import { requireSameOrigin } from "@/lib/server/security";
 
@@ -11,6 +14,7 @@ export async function POST(request: Request) {
     requireSameOrigin(request);
     const response = jsonSuccess({ loggedOut: true }, requestId);
     response.cookies.set(clearFormalSessionCookie());
+    response.cookies.set(clearStudentCookie());
     return response;
   } catch (error) {
     return jsonFailure(error, requestId, ROUTE);

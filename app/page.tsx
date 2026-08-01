@@ -27,7 +27,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
       </div>
       <section className="mt-auto pt-10">
         <h2 className="ow-heading max-w-xl">认识彼此，从一份资料开始。</h2>
-        <p className="ow-muted mt-3 leading-7">使用学校账号登录后，填写并交换你的 Day 1 / Day 3 资料。</p>
+        <p className="ow-muted mt-3 leading-7">使用账号密码或学校 Outlook 邮箱登录，填写并交换你的 Day 1 / Day 3 资料。</p>
         <LoginForm next={safeNext} />
         <div className="mt-5 flex justify-between text-sm font-bold ow-orange"><span>隐私说明</span><span>需要帮助？</span></div>
       </section>

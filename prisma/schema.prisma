@@ -67,6 +67,7 @@ model Person {
   favoritesGiven    Favorite[]    @relation("Favoriter")
   favoritesReceived Favorite[]    @relation("Favoritee")
   location          LocationCard?
+  appUser           User?         @relation("AppProfileUser")
   updatedAt         DateTime      @updatedAt
   createdAt         DateTime      @default(now())
 
@@ -164,6 +165,8 @@ model User {
   version            Int                 @default(1)
   archivedAt         DateTime?
   archivedBy         String?
+  appProfileId       String?             @unique
+  appProfile         Person?             @relation("AppProfileUser", fields: [appProfileId], references: [id], onDelete: SetNull)
   submissions        Submission[]
   assets             Asset[]
   anonymousIds       EventAnonymousId[]

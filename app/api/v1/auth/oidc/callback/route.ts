@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
+import { createStudentSession, setStudentCookie } from "@/lib/auth";
 import { createRequestId } from "@/lib/contracts";
 import { prisma } from "@/lib/prisma";
 import {
@@ -62,20 +63,35 @@ export async function GET(request: Request) {
       identity.issuer,
       identity.subject,
     );
+    if (user.role === "LEARNER" && !user.appProfileId) {
+      throw new ServiceError(
+        "ACCOUNT_NOT_PROVISIONED",
+        "学校邮箱账号尚未关联学生资料，请联系管理员",
+        403,
+      );
+    }
     await prisma.user.update({
       where: { id: user.id },
       data: { lastLoginAt: new Date() },
       select: { id: true },
     });
-    const sessionToken = await createFormalSession({
-      userId: user.id,
-      eventId: user.eventId,
-      role: user.role,
-    });
+    const [sessionToken, studentSessionToken] = await Promise.all([
+      createFormalSession({
+        userId: user.id,
+        eventId: user.eventId,
+        role: user.role,
+      }),
+      user.appProfileId
+        ? createStudentSession(user.appProfileId)
+        : Promise.resolve(null),
+    ]);
 
     const destination = new URL(safeReturnTo(transaction.returnTo), request.url);
     const response = NextResponse.redirect(destination, 303);
     response.cookies.set(formalSessionCookie(sessionToken));
+    if (studentSessionToken) {
+      response.cookies.set(setStudentCookie(studentSessionToken));
+    }
     response.cookies.set(clearOidcTransactionCookie());
     response.headers.set("cache-control", "no-store");
     return response;
